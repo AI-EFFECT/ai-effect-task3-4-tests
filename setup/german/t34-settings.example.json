@@ -1,0 +1,13 @@
+{
+  "_comment": "Copy to german-node/t34-settings.json. dps_copy = the setup/german folder of this repo (holds export-pipeline/).",
+  "dps_copy": "<repo>/setup/german",
+  "evidence_dir": "evidence",
+  "service_url": "http://localhost:18097",
+  "service_container": "dpp-t34",
+  "service_host": "dpp-t34",
+  "orchestrator_url": "http://127.0.0.1:18000",
+  "orchestrator_api_container": "orchestrator-api-1",
+  "monthly_models_dir": "overvoltages_dec/monthly_grid_models",
+  "grid_model_path": "overvoltages_dec/ppnet_DW00.1.385218-BI_202412/ppnet_DW00.1.385218-BI_202412.json",
+  "use_case": "overvoltages_dec"
+}

@@ -1,0 +1,18 @@
+# German T3.4: TEST-ONLY patched build of data-provision-service 3c32701.
+# DE_SERVICE_SRC: a checkout of data-provision-service at 3c32701 with patched/handler.py and
+# patched/service.py copied into services/data_processing_pipeline/. Data is mounted read-only.
+#   $env:DE_SERVICE_SRC = "<checkout>"; $env:DE_DATA = "$HOME\T33\data"; docker compose up -d --build
+services:
+  dpp-t34:
+    build:
+      context: ${DE_SERVICE_SRC:?set DE_SERVICE_SRC to the patched data-provision-service checkout}
+      dockerfile: services/data_processing_pipeline/Dockerfile
+    image: germany-node-data-processing-pipeline:t34-concurrent
+    container_name: dpp-t34
+    ports:
+      - "18097:8080"
+    volumes:
+      - ${DE_DATA:?set DE_DATA to the folder that holds overvoltages_dec}:/data:ro
+      - dpp_t34_shared:/shared
+volumes:
+  dpp_t34_shared:

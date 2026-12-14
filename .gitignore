@@ -1,0 +1,13 @@
+evidence/
+**/evidence/
+*.log
+__pycache__/
+.ruff_cache/
+.env
+*.env
+t34-settings.json
+# never commit test data (German data is confidential)
+data/
+*.zip
+# German partner code (data-provision-service is private): keep local only
+setup/german/patched/service.py

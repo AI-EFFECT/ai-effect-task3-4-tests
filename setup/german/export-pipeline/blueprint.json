@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {
+      "proto_uri": "microservice/data_processing_pipeline1.proto",
+      "image": "germany-node-data-processing-pipeline:latest",
+      "node_type": "DataSource",
+      "container_name": "data_processing_pipeline1",
+      "operation_signature_list": [
+        {
+          "connected_to": [],
+          "operation_signature": {
+            "operation_name": "ProcessData",
+            "input_message_name": "ProcessDataRequest",
+            "output_message_name": "ProcessDataResponse",
+            "input_message_stream": false,
+            "output_message_stream": false
+          }
+        }
+      ]
+    }
+  ],
+  "name": "German Node Data Processing Pipeline",
+  "pipeline_id": "workshop-de-data-processing-pipeline",
+  "creation_date": "2026-11-01 12:00:00.000000",
+  "type": "pipeline-topology/v2",
+  "version": "1.0"
+}

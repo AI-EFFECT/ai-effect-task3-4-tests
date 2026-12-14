@@ -1,0 +1,9 @@
+{
+  "docker_info_list": [
+    {
+      "container_name": "data_processing_pipeline1",
+      "ip_address": "data-processing-pipeline",
+      "port": "8080"
+    }
+  ]
+}
