@@ -28,7 +28,7 @@ Delivery time and time per step; success rate; output integrity (100 %); CPU and
 
 Each HTD is three files: `HTD-0X.test-case.md` (read this), `HTD-0X.test-description.json` (HTD-O schema 0.2; checked with `htdo.description to-rdf` and `htdo.validate`, rules H01-H19: 0 violations, 0 warnings for every HTD) and `HTD-0X.configurations.jsonld` (SCM-O TC-GSC, TS-SC, E-SC; parses as JSON-LD). Each Experiment Specification names its script and evidence folder.
 
-Written retrospectively following the ERIGrid Holistic Test Description procedure, using the HTD-O format (github.com/heukai/holistic-test-description).
+Written retrospectively following the ERIGrid Holistic Test Description procedure, in the HTD-O format, and validated with the HTD-O validator (0 violations, 0 warnings).
 
 ## Not in git
 - Evidence folders (results.csv, resources.tsv, workflows.json): kept on the test hosts.
