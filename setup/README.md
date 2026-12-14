@@ -147,7 +147,7 @@ Needs access to the private data-provision-service repository and to the confide
 
 Called directly on each service's control API (no orchestrator).
 
-1. Get Paul's fork at 22fbb6e with its submodules:
+1. Get the Dutch node fork (paulban/ai-effect-wp3) at 22fbb6e with its submodules:
    ```powershell
    git clone --recursive https://github.com/paulban/ai-effect-wp3.git C:\T34\nl-wp3
    cd C:\T34\nl-wp3
