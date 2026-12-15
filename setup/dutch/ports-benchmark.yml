@@ -1,0 +1,5 @@
+# T3.4 only: publish the benchmark runner on the host so it can be measured directly.
+services:
+  benchmark-runner:
+    ports:
+      - "18412:8080"

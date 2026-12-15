@@ -1,0 +1,300 @@
+{
+ "id": "t34dkhtd02:description",
+ "conforms_to": "https://w3id.org/htd-o/schema/test-description/0.2",
+ "created": "2026-12-14",
+ "description": "Written retrospectively following the ERIGrid Holistic Test Description procedure, bottom-up from the T3.4 test setups and evidence; one HTD per question as in the T3.4 plan.",
+ "prefixes": {
+  "t34dkhtd02": "urn:erigrid-htd:T34-DK-HTD02:",
+  "scmd": "https://w3id.org/scm-o/domains#"
+ },
+ "test_cases": [
+  {
+   "id": "t34dkhtd02:TC",
+   "name": "Danish node T3.4 HTD-02: AI-specific route: LLM prompt",
+   "identifier": "T34-DK-HTD02",
+   "author": [
+    "Viren Chavan"
+   ],
+   "project": "AI-EFFECT WP3, Task 3.4",
+   "version": "2.0",
+   "date": "2026-12-14",
+   "described_retrospectively": true,
+   "narrative": "The Danish node designs district-heating lab setups: it builds a run configuration (from JSON or free text via a local LLM), generates feasible heat-network topologies and draws them. Users run it through the WP3 orchestrator.",
+   "objects_under_investigation": [
+    "ss1: Danish topology design workflow"
+   ],
+   "objects_under_investigation_ref": [
+    "t34dkhtd02:ss1"
+   ],
+   "domains_under_investigation": [
+    "ICT (HTTP control APIs)",
+    "data",
+    "compute (CPU, memory)"
+   ],
+   "domains_under_investigation_ref": [
+    "scmd:Communication",
+    "t34dkhtd02:Data",
+    "t34dkhtd02:Compute"
+   ],
+   "system_under_test": "ss1: Danish topology design workflow, ss2: Platform orchestrator, ss3: Workflow requester, ss4: Run configuration (supplies, loads, options), ss5: Deployment host",
+   "system_under_test_ref": "t34dkhtd02:SuT-region",
+   "functions_under_investigation": [
+    "t34dkhtd02:FuI1",
+    "t34dkhtd02:FuI2"
+   ],
+   "functions_under_test": [
+    "t34dkhtd02:FuI1",
+    "t34dkhtd02:FuI2",
+    "t34dkhtd02:FuT3",
+    "t34dkhtd02:FuT4",
+    "t34dkhtd02:FuT5",
+    "t34dkhtd02:FuT6"
+   ],
+   "purposes": [
+    "t34dkhtd02:PoI1",
+    "t34dkhtd02:PoI2"
+   ],
+   "qualification_strategy": "t34dkhtd02:QS"
+  }
+ ],
+ "functions": [
+  {
+   "id": "t34dkhtd02:FuI1",
+   "name": "Execute workflow on request and return output references",
+   "identifier": "FuI1",
+   "specification": "WP3 control API: execute, status, output (ai-effect-wp3 onboarding guide).",
+   "realised_by": [
+    "ss1: Danish topology design workflow"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd02:ss1"
+   ]
+  },
+  {
+   "id": "t34dkhtd02:FuI2",
+   "name": "Danish node service function",
+   "identifier": "FuI2",
+   "specification": "Build a run configuration, generate heat-network topologies, draw each as SVG.",
+   "realised_by": [
+    "ss1: Danish topology design workflow"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd02:ss1"
+   ]
+  },
+  {
+   "id": "t34dkhtd02:FuT3",
+   "name": "Orchestrate workflows",
+   "identifier": "FuT3",
+   "realised_by": [
+    "ss2: Platform orchestrator"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd02:ss2"
+   ]
+  },
+  {
+   "id": "t34dkhtd02:FuT4",
+   "name": "Submit work and poll for results",
+   "identifier": "FuT4",
+   "realised_by": [
+    "ss3: Workflow requester"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd02:ss3"
+   ]
+  },
+  {
+   "id": "t34dkhtd02:FuT5",
+   "name": "Supply input data",
+   "identifier": "FuT5",
+   "realised_by": [
+    "ss4: Run configuration (supplies, loads, options)"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd02:ss4"
+   ]
+  },
+  {
+   "id": "t34dkhtd02:FuT6",
+   "name": "Provide compute and memory",
+   "identifier": "FuT6",
+   "realised_by": [
+    "ss5: Deployment host"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd02:ss5"
+   ]
+  }
+ ],
+ "purposes": [
+  {
+   "id": "t34dkhtd02:PoI1",
+   "name": "Characterize the time the Ollama prompt route adds compared with a JSON configuration.",
+   "identifier": "PoI1",
+   "status": "settled",
+   "kind": "characterization",
+   "concerns_function": [
+    "t34dkhtd02:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Danish topology design workflow"
+   ]
+  },
+  {
+   "id": "t34dkhtd02:PoI2",
+   "name": "Characterize how often the config assistant guesses settings that were not in the prompt.",
+   "identifier": "PoI2",
+   "status": "settled",
+   "kind": "characterization",
+   "concerns_function": [
+    "t34dkhtd02:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Danish topology design workflow"
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "id": "t34dkhtd02:TCRA1",
+   "name": "Time added by the prompt route",
+   "identifier": "TCRA1",
+   "for_poi": "t34dkhtd02:PoI1",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  },
+  {
+   "id": "t34dkhtd02:TCRA2",
+   "name": "Share of prompts converted to the intended run configuration",
+   "identifier": "TCRA2",
+   "for_poi": "t34dkhtd02:PoI2",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  }
+ ],
+ "target_metrics": [
+  {
+   "id": "t34dkhtd02:TM1",
+   "name": "Added time (prompt minus JSON median)",
+   "identifier": "TM1",
+   "for_criterion": [
+    "t34dkhtd02:TCRA1"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "s"
+  },
+  {
+   "id": "t34dkhtd02:TM2",
+   "name": "Correct extraction rate",
+   "identifier": "TM2",
+   "for_criterion": [
+    "t34dkhtd02:TCRA2"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "%"
+  }
+ ],
+ "variability_attributes": [
+  {
+   "id": "t34dkhtd02:VA2",
+   "name": "Workflow input",
+   "identifier": "VA2",
+   "for_poi": [
+    "t34dkhtd02:PoI1",
+    "t34dkhtd02:PoI2"
+   ],
+   "controllability": "controllable",
+   "variability_range": "one fixed input per node (see TS-SC)",
+   "acts_on": [
+    "ss4: Run configuration (supplies, loads, options)"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd02:ss4"
+   ]
+  },
+  {
+   "id": "t34dkhtd02:VA8",
+   "name": "Background load on the host",
+   "identifier": "VA8",
+   "for_poi": [
+    "t34dkhtd02:PoI1",
+    "t34dkhtd02:PoI2"
+   ],
+   "controllability": "uncontrollable",
+   "variability_range": "minimised by stopping other nodes' containers",
+   "acts_on": [
+    "ss5: Deployment host"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd02:ss5"
+   ]
+  }
+ ],
+ "quality_attributes": [
+  {
+   "id": "t34dkhtd02:QA1",
+   "identifier": "QA1",
+   "for_metric": "t34dkhtd02:TM1",
+   "result_quality": "1 warm-up + 5 prompt runs against the 01.01 JSON baseline"
+  },
+  {
+   "id": "t34dkhtd02:QA2",
+   "identifier": "QA2",
+   "for_metric": "t34dkhtd02:TM2",
+   "result_quality": "a set of prompts with known intended settings"
+  }
+ ],
+ "qualification_strategies": [
+  {
+   "id": "t34dkhtd02:QS",
+   "identifier": "QS",
+   "version": "2.0",
+   "description": "HTD-02 answers one question: How much time does the LLM prompt route add, and how often does it guess settings? TS02.01 Prompt route baseline qualifies TCRA1, TCRA2. The workflow is run through the WP3 orchestrator. Each Experiment Specification runs one numbered script and leaves one evidence folder."
+  }
+ ],
+ "test_specifications": [
+  {
+   "id": "t34dkhtd02:TS02_01",
+   "name": "Prompt route baseline",
+   "identifier": "T34-DK-HTD02.TS02.01",
+   "status": "seed",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34dkhtd02:TC",
+   "test_object": [
+    "ss1: Danish topology design workflow"
+   ],
+   "test_object_ref": [
+    "t34dkhtd02:TS-ss1"
+   ],
+   "testing_approach": "automated software test: prompt route baseline, run through the WP3 orchestrator",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34dkhtd02:TS-SC-graph",
+   "test_design": "1 warm-up + 5 runs with one free-text prompt through Ollama (qwen2.5:1.5b), same output checks as the JSON runs",
+   "target_measures": [
+    "t34dkhtd02:TM1",
+    "t34dkhtd02:TM2"
+   ],
+   "qualifies": [
+    "t34dkhtd02:TCRA1",
+    "t34dkhtd02:TCRA2"
+   ]
+  }
+ ],
+ "experiment_specifications": [
+  {
+   "id": "t34dkhtd02:ES02_01a",
+   "identifier": "T34-DK-HTD02.ES02.01",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34dkhtd02:TS02_01",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34dkhtd02:ESC-graph",
+   "experiment_design": "script: 11_baseline_prompt.py",
+   "planned_data_storage": "evidence: evidence/20261214-135404-baseline-prompt",
+   "source": "11_baseline_prompt.py"
+  }
+ ]
+}

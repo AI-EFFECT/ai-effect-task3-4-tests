@@ -1,0 +1,444 @@
+{
+ "id": "t34nlhtd02:description",
+ "conforms_to": "https://w3id.org/htd-o/schema/test-description/0.2",
+ "created": "2026-12-14",
+ "description": "Written retrospectively following the ERIGrid Holistic Test Description procedure, bottom-up from the T3.4 test setups and evidence; one HTD per question as in the T3.4 plan.",
+ "prefixes": {
+  "t34nlhtd02": "urn:erigrid-htd:T34-NL-HTD02:",
+  "scmd": "https://w3id.org/scm-o/domains#"
+ },
+ "test_cases": [
+  {
+   "id": "t34nlhtd02:TC",
+   "name": "Dutch node T3.4 HTD-02: AI-specific service: human-AI interaction testing (HAI)",
+   "identifier": "T34-NL-HTD02",
+   "author": [
+    "Viren Chavan"
+   ],
+   "project": "AI-EFFECT WP3, Task 3.4",
+   "version": "2.0",
+   "date": "2026-12-14",
+   "described_retrospectively": true,
+   "narrative": "The Dutch node offers three services: grid synthesis, a Grid2Op benchmark and human-AI interaction testing (HAI). Users call each one on its control API.",
+   "objects_under_investigation": [
+    "ss1: Dutch node services"
+   ],
+   "objects_under_investigation_ref": [
+    "t34nlhtd02:ss1"
+   ],
+   "domains_under_investigation": [
+    "ICT (HTTP control APIs)",
+    "data",
+    "compute (CPU, memory)",
+    "human-machine (HAI)"
+   ],
+   "domains_under_investigation_ref": [
+    "scmd:Communication",
+    "t34nlhtd02:Data",
+    "t34nlhtd02:Compute",
+    "t34nlhtd02:HumanMachine"
+   ],
+   "system_under_test": "ss1: Dutch node services, ss2: Platform orchestrator, ss3: Workflow requester, ss4: Grid specification and benchmark scenario, ss5: Deployment host, ss6: Human participant",
+   "system_under_test_ref": "t34nlhtd02:SuT-region",
+   "functions_under_investigation": [
+    "t34nlhtd02:FuI1",
+    "t34nlhtd02:FuI2"
+   ],
+   "functions_under_test": [
+    "t34nlhtd02:FuI1",
+    "t34nlhtd02:FuI2",
+    "t34nlhtd02:FuT3",
+    "t34nlhtd02:FuT4",
+    "t34nlhtd02:FuT5",
+    "t34nlhtd02:FuT6",
+    "t34nlhtd02:FuT7"
+   ],
+   "purposes": [
+    "t34nlhtd02:PoI1",
+    "t34nlhtd02:PoI2",
+    "t34nlhtd02:PoI3"
+   ],
+   "qualification_strategy": "t34nlhtd02:QS"
+  }
+ ],
+ "functions": [
+  {
+   "id": "t34nlhtd02:FuI1",
+   "name": "Execute workflow on request and return output references",
+   "identifier": "FuI1",
+   "specification": "WP3 control API: execute, status, output (ai-effect-wp3 onboarding guide).",
+   "realised_by": [
+    "ss1: Dutch node services"
+   ],
+   "realised_by_ref": [
+    "t34nlhtd02:ss1"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:FuI2",
+   "name": "Dutch node service function",
+   "identifier": "FuI2",
+   "specification": "Synthesize a grid; run a Grid2Op benchmark; run an HAI session (2 slots).",
+   "realised_by": [
+    "ss1: Dutch node services"
+   ],
+   "realised_by_ref": [
+    "t34nlhtd02:ss1"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:FuT3",
+   "name": "Orchestrate workflows",
+   "identifier": "FuT3",
+   "realised_by": [
+    "ss2: Platform orchestrator"
+   ],
+   "realised_by_ref": [
+    "t34nlhtd02:ss2"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:FuT4",
+   "name": "Submit work and poll for results",
+   "identifier": "FuT4",
+   "realised_by": [
+    "ss3: Workflow requester"
+   ],
+   "realised_by_ref": [
+    "t34nlhtd02:ss3"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:FuT5",
+   "name": "Supply input data",
+   "identifier": "FuT5",
+   "realised_by": [
+    "ss4: Grid specification and benchmark scenario"
+   ],
+   "realised_by_ref": [
+    "t34nlhtd02:ss4"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:FuT6",
+   "name": "Provide compute and memory",
+   "identifier": "FuT6",
+   "realised_by": [
+    "ss5: Deployment host"
+   ],
+   "realised_by_ref": [
+    "t34nlhtd02:ss5"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:FuT7",
+   "name": "Take part in a session and post results",
+   "identifier": "FuT7",
+   "realised_by": [
+    "ss6: Human participant"
+   ],
+   "realised_by_ref": [
+    "t34nlhtd02:ss6"
+   ]
+  }
+ ],
+ "purposes": [
+  {
+   "id": "t34nlhtd02:PoI1",
+   "name": "Characterize HAI session start time and link opening time.",
+   "identifier": "PoI1",
+   "status": "settled",
+   "kind": "characterization",
+   "concerns_function": [
+    "t34nlhtd02:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Dutch node services"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:PoI2",
+   "name": "Verify that HAI serves 2 sessions at once and refuses a third clearly.",
+   "identifier": "PoI2",
+   "status": "settled",
+   "kind": "verification",
+   "concerns_function": [
+    "t34nlhtd02:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Dutch node services"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:PoI3",
+   "name": "Characterize how long an abandoned session blocks its slot.",
+   "identifier": "PoI3",
+   "status": "settled",
+   "kind": "characterization",
+   "concerns_function": [
+    "t34nlhtd02:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Dutch node services"
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "id": "t34nlhtd02:TCRA1",
+   "name": "Session start and link opening time",
+   "identifier": "TCRA1",
+   "for_poi": "t34nlhtd02:PoI1",
+   "judges_property_of": "ss1: Dutch node services",
+   "status": "deferred",
+   "reason": "blocked: NL-HAI-01, simulator image does not build"
+  },
+  {
+   "id": "t34nlhtd02:TCRA2",
+   "name": "2 sessions start, a third is refused",
+   "identifier": "TCRA2",
+   "for_poi": "t34nlhtd02:PoI2",
+   "judges_property_of": "ss1: Dutch node services",
+   "status": "deferred",
+   "reason": "blocked: NL-HAI-01"
+  },
+  {
+   "id": "t34nlhtd02:TCRA3",
+   "name": "Time until an abandoned session's slot is free",
+   "identifier": "TCRA3",
+   "for_poi": "t34nlhtd02:PoI3",
+   "judges_property_of": "ss1: Dutch node services",
+   "status": "deferred",
+   "reason": "blocked: NL-HAI-01"
+  }
+ ],
+ "target_metrics": [
+  {
+   "id": "t34nlhtd02:TM1",
+   "name": "Session start time",
+   "identifier": "TM1",
+   "for_criterion": [
+    "t34nlhtd02:TCRA1"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "s"
+  },
+  {
+   "id": "t34nlhtd02:TM2",
+   "name": "Sessions started of 3 requested",
+   "identifier": "TM2",
+   "for_criterion": [
+    "t34nlhtd02:TCRA2"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "count"
+  },
+  {
+   "id": "t34nlhtd02:TM3",
+   "name": "Slot reclaim time",
+   "identifier": "TM3",
+   "for_criterion": [
+    "t34nlhtd02:TCRA3"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "s"
+  }
+ ],
+ "variability_attributes": [
+  {
+   "id": "t34nlhtd02:VA2",
+   "name": "Workflow input",
+   "identifier": "VA2",
+   "for_poi": [
+    "t34nlhtd02:PoI1",
+    "t34nlhtd02:PoI2",
+    "t34nlhtd02:PoI3"
+   ],
+   "controllability": "controllable",
+   "variability_range": "one fixed input per node (see TS-SC)",
+   "acts_on": [
+    "ss4: Grid specification and benchmark scenario"
+   ],
+   "acts_on_ref": [
+    "t34nlhtd02:ss4"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:VA8",
+   "name": "Background load on the host",
+   "identifier": "VA8",
+   "for_poi": [
+    "t34nlhtd02:PoI1",
+    "t34nlhtd02:PoI2",
+    "t34nlhtd02:PoI3"
+   ],
+   "controllability": "uncontrollable",
+   "variability_range": "minimised by stopping other nodes' containers",
+   "acts_on": [
+    "ss5: Deployment host"
+   ],
+   "acts_on_ref": [
+    "t34nlhtd02:ss5"
+   ]
+  }
+ ],
+ "quality_attributes": [
+  {
+   "id": "t34nlhtd02:QA1",
+   "identifier": "QA1",
+   "for_metric": "t34nlhtd02:TM1",
+   "result_quality": "1 warm-up + 5 sessions"
+  },
+  {
+   "id": "t34nlhtd02:QA2",
+   "identifier": "QA2",
+   "for_metric": "t34nlhtd02:TM2",
+   "threshold": "exactly 2 of 3 start; the third is refused with a clear message",
+   "threshold_provenance": "stated_in_source"
+  },
+  {
+   "id": "t34nlhtd02:QA3",
+   "identifier": "QA3",
+   "for_metric": "t34nlhtd02:TM3",
+   "result_quality": "60 s session budget, observed for 180 s"
+  }
+ ],
+ "qualification_strategies": [
+  {
+   "id": "t34nlhtd02:QS",
+   "identifier": "QS",
+   "version": "2.0",
+   "description": "HTD-02 answers one question: How fast do HAI sessions start, does the 2-slot capacity hold, and how long do stuck sessions block slots? TS02.01 Session lifecycle would qualify TCRA1 but is deferred (blocked: NL-HAI-01, simulator image does not build). TS02.02 Slot capacity would qualify TCRA2 but is deferred (blocked: NL-HAI-01). TS02.03 Abandoned-session reclaim would qualify TCRA3 but is deferred (blocked: NL-HAI-01). The workflow is called directly on the services' control APIs. Each Experiment Specification runs one numbered script and leaves one evidence folder."
+  }
+ ],
+ "test_specifications": [
+  {
+   "id": "t34nlhtd02:TS02_01",
+   "name": "Session lifecycle",
+   "identifier": "T34-NL-HTD02.TS02.01",
+   "status": "deferred",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34nlhtd02:TC",
+   "test_object": [
+    "ss1: Dutch node services"
+   ],
+   "test_object_ref": [
+    "t34nlhtd02:TS-ss1"
+   ],
+   "testing_approach": "automated software test: session lifecycle, called directly on the services' control APIs",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34nlhtd02:TS-SC-graph",
+   "test_design": "start, open both links, post results, complete",
+   "target_measures": [
+    "t34nlhtd02:TM1"
+   ],
+   "reason": "blocked: NL-HAI-01, simulator image does not build",
+   "qualifies": [
+    "t34nlhtd02:TCRA1"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:TS02_02",
+   "name": "Slot capacity",
+   "identifier": "T34-NL-HTD02.TS02.02",
+   "status": "deferred",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34nlhtd02:TC",
+   "test_object": [
+    "ss1: Dutch node services"
+   ],
+   "test_object_ref": [
+    "t34nlhtd02:TS-ss1"
+   ],
+   "testing_approach": "automated software test: slot capacity, called directly on the services' control APIs",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34nlhtd02:TS-SC-graph",
+   "test_design": "3 starts at once against 2 slots",
+   "target_measures": [
+    "t34nlhtd02:TM2"
+   ],
+   "reason": "blocked: NL-HAI-01",
+   "qualifies": [
+    "t34nlhtd02:TCRA2"
+   ]
+  },
+  {
+   "id": "t34nlhtd02:TS02_03",
+   "name": "Abandoned-session reclaim",
+   "identifier": "T34-NL-HTD02.TS02.03",
+   "status": "deferred",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34nlhtd02:TC",
+   "test_object": [
+    "ss1: Dutch node services"
+   ],
+   "test_object_ref": [
+    "t34nlhtd02:TS-ss1"
+   ],
+   "testing_approach": "automated software test: abandoned-session reclaim, called directly on the services' control APIs",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34nlhtd02:TS-SC-graph",
+   "test_design": "abandon a session with a 60 s budget",
+   "target_measures": [
+    "t34nlhtd02:TM3"
+   ],
+   "reason": "blocked: NL-HAI-01",
+   "qualifies": [
+    "t34nlhtd02:TCRA3"
+   ]
+  }
+ ],
+ "experiment_specifications": [
+  {
+   "id": "t34nlhtd02:ES02_01a",
+   "identifier": "T34-NL-HTD02.ES02.01",
+   "status": "deferred",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34nlhtd02:TS02_01",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34nlhtd02:ESC-graph",
+   "experiment_design": "script: hai/31_hai_baseline.py",
+   "planned_data_storage": "evidence: not run (blocked)",
+   "source": "hai/31_hai_baseline.py",
+   "reason": "blocked: NL-HAI-01, simulator image does not build"
+  },
+  {
+   "id": "t34nlhtd02:ES02_02a",
+   "identifier": "T34-NL-HTD02.ES02.02",
+   "status": "deferred",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34nlhtd02:TS02_02",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34nlhtd02:ESC-graph",
+   "experiment_design": "script: hai/32_hai_capacity_x3.py",
+   "planned_data_storage": "evidence: not run (blocked)",
+   "source": "hai/32_hai_capacity_x3.py",
+   "reason": "blocked: NL-HAI-01"
+  },
+  {
+   "id": "t34nlhtd02:ES02_03a",
+   "identifier": "T34-NL-HTD02.ES02.03",
+   "status": "deferred",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34nlhtd02:TS02_03",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34nlhtd02:ESC-graph",
+   "experiment_design": "script: hai/33_hai_reclaim.py",
+   "planned_data_storage": "evidence: not run (blocked)",
+   "source": "hai/33_hai_reclaim.py",
+   "reason": "blocked: NL-HAI-01"
+  }
+ ]
+}

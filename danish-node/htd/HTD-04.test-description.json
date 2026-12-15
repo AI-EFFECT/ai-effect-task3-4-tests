@@ -1,0 +1,276 @@
+{
+ "id": "t34dkhtd04:description",
+ "conforms_to": "https://w3id.org/htd-o/schema/test-description/0.2",
+ "created": "2026-12-14",
+ "description": "Written retrospectively following the ERIGrid Holistic Test Description procedure, bottom-up from the T3.4 test setups and evidence; one HTD per question as in the T3.4 plan.",
+ "prefixes": {
+  "t34dkhtd04": "urn:erigrid-htd:T34-DK-HTD04:",
+  "scmd": "https://w3id.org/scm-o/domains#"
+ },
+ "test_cases": [
+  {
+   "id": "t34dkhtd04:TC",
+   "name": "Danish node T3.4 HTD-04: Stability over time",
+   "identifier": "T34-DK-HTD04",
+   "author": [
+    "Viren Chavan"
+   ],
+   "project": "AI-EFFECT WP3, Task 3.4",
+   "version": "2.0",
+   "date": "2026-12-14",
+   "described_retrospectively": true,
+   "narrative": "The Danish node designs district-heating lab setups: it builds a run configuration (from JSON or free text via a local LLM), generates feasible heat-network topologies and draws them. Users run it through the WP3 orchestrator.",
+   "objects_under_investigation": [
+    "ss1: Danish topology design workflow"
+   ],
+   "objects_under_investigation_ref": [
+    "t34dkhtd04:ss1"
+   ],
+   "domains_under_investigation": [
+    "ICT (HTTP control APIs)",
+    "data",
+    "compute (CPU, memory)"
+   ],
+   "domains_under_investigation_ref": [
+    "scmd:Communication",
+    "t34dkhtd04:Data",
+    "t34dkhtd04:Compute"
+   ],
+   "system_under_test": "ss1: Danish topology design workflow, ss2: Platform orchestrator, ss3: Workflow requester, ss4: Run configuration (supplies, loads, options), ss5: Deployment host",
+   "system_under_test_ref": "t34dkhtd04:SuT-region",
+   "functions_under_investigation": [
+    "t34dkhtd04:FuI1",
+    "t34dkhtd04:FuI2"
+   ],
+   "functions_under_test": [
+    "t34dkhtd04:FuI1",
+    "t34dkhtd04:FuI2",
+    "t34dkhtd04:FuT3",
+    "t34dkhtd04:FuT4",
+    "t34dkhtd04:FuT5",
+    "t34dkhtd04:FuT6"
+   ],
+   "purposes": [
+    "t34dkhtd04:PoI1"
+   ],
+   "qualification_strategy": "t34dkhtd04:QS"
+  }
+ ],
+ "functions": [
+  {
+   "id": "t34dkhtd04:FuI1",
+   "name": "Execute workflow on request and return output references",
+   "identifier": "FuI1",
+   "specification": "WP3 control API: execute, status, output (ai-effect-wp3 onboarding guide).",
+   "realised_by": [
+    "ss1: Danish topology design workflow"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd04:ss1"
+   ]
+  },
+  {
+   "id": "t34dkhtd04:FuI2",
+   "name": "Danish node service function",
+   "identifier": "FuI2",
+   "specification": "Build a run configuration, generate heat-network topologies, draw each as SVG.",
+   "realised_by": [
+    "ss1: Danish topology design workflow"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd04:ss1"
+   ]
+  },
+  {
+   "id": "t34dkhtd04:FuT3",
+   "name": "Orchestrate workflows",
+   "identifier": "FuT3",
+   "realised_by": [
+    "ss2: Platform orchestrator"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd04:ss2"
+   ]
+  },
+  {
+   "id": "t34dkhtd04:FuT4",
+   "name": "Submit work and poll for results",
+   "identifier": "FuT4",
+   "realised_by": [
+    "ss3: Workflow requester"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd04:ss3"
+   ]
+  },
+  {
+   "id": "t34dkhtd04:FuT5",
+   "name": "Supply input data",
+   "identifier": "FuT5",
+   "realised_by": [
+    "ss4: Run configuration (supplies, loads, options)"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd04:ss4"
+   ]
+  },
+  {
+   "id": "t34dkhtd04:FuT6",
+   "name": "Provide compute and memory",
+   "identifier": "FuT6",
+   "realised_by": [
+    "ss5: Deployment host"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd04:ss5"
+   ]
+  }
+ ],
+ "purposes": [
+  {
+   "id": "t34dkhtd04:PoI1",
+   "name": "Verify that the Danish workflow's baseline performance is stable between days.",
+   "identifier": "PoI1",
+   "status": "settled",
+   "kind": "verification",
+   "concerns_function": [
+    "t34dkhtd04:FuI1",
+    "t34dkhtd04:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Danish topology design workflow"
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "id": "t34dkhtd04:TCR5",
+   "name": "Spread of the baseline median time between days",
+   "identifier": "TCR5",
+   "for_poi": "t34dkhtd04:PoI1",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  }
+ ],
+ "target_metrics": [
+  {
+   "id": "t34dkhtd04:TM1",
+   "name": "Baseline median spread between days",
+   "identifier": "TM1",
+   "for_criterion": [
+    "t34dkhtd04:TCR5"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "%"
+  }
+ ],
+ "variability_attributes": [
+  {
+   "id": "t34dkhtd04:VA7",
+   "name": "Day of run",
+   "identifier": "VA7",
+   "for_poi": [
+    "t34dkhtd04:PoI1"
+   ],
+   "controllability": "uncontrollable",
+   "variability_range": "two different days",
+   "acts_on": [
+    "ss5: Deployment host"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd04:ss5"
+   ]
+  },
+  {
+   "id": "t34dkhtd04:VA8",
+   "name": "Background load on the host",
+   "identifier": "VA8",
+   "for_poi": [
+    "t34dkhtd04:PoI1"
+   ],
+   "controllability": "uncontrollable",
+   "variability_range": "minimised by stopping other nodes' containers",
+   "acts_on": [
+    "ss5: Deployment host"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd04:ss5"
+   ]
+  }
+ ],
+ "quality_attributes": [
+  {
+   "id": "t34dkhtd04:QA1",
+   "identifier": "QA1",
+   "for_metric": "t34dkhtd04:TM1",
+   "threshold": "baseline medians on two different days within 20 %",
+   "threshold_provenance": "stated_in_source"
+  }
+ ],
+ "qualification_strategies": [
+  {
+   "id": "t34dkhtd04:QS",
+   "identifier": "QS",
+   "version": "2.0",
+   "description": "HTD-04 answers one question: Does the Danish workflow give the same performance from day to day? TS04.01 Second-day baseline qualifies TCR5. The workflow is run through the WP3 orchestrator. Each Experiment Specification runs one numbered script and leaves one evidence folder."
+  }
+ ],
+ "test_specifications": [
+  {
+   "id": "t34dkhtd04:TS04_01",
+   "name": "Second-day baseline",
+   "identifier": "T34-DK-HTD04.TS04.01",
+   "status": "seed",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34dkhtd04:TC",
+   "test_object": [
+    "ss1: Danish topology design workflow"
+   ],
+   "test_object_ref": [
+    "t34dkhtd04:TS-ss1"
+   ],
+   "testing_approach": "automated software test: second-day baseline, run through the WP3 orchestrator",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34dkhtd04:TS-SC-graph",
+   "test_design": "the 01.01 baseline repeated on another day, same script and settings; compare medians",
+   "target_measures": [
+    "t34dkhtd04:TM1"
+   ],
+   "qualifies": [
+    "t34dkhtd04:TCR5"
+   ]
+  }
+ ],
+ "experiment_specifications": [
+  {
+   "id": "t34dkhtd04:ES04_01a",
+   "identifier": "T34-DK-HTD04.ES04.01a",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34dkhtd04:TS04_01",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34dkhtd04:ESC-graph",
+   "experiment_design": "script: 50_second_day_baseline.py",
+   "planned_data_storage": "evidence: evidence/20261215-000627-baseline",
+   "source": "50_second_day_baseline.py"
+  },
+  {
+   "id": "t34dkhtd04:ES04_01b",
+   "identifier": "T34-DK-HTD04.ES04.01b",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34dkhtd04:TS04_01",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34dkhtd04:ESC-graph",
+   "experiment_design": "script: 99_report.py",
+   "planned_data_storage": "evidence: evidence/T34-REPORT.md",
+   "source": "99_report.py"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+# T3.4 only: publish the synthesizer on the host so it can be measured directly.
+# Used together with their docker-compose.yml; their files are not changed.
+services:
+  synthetic-data:
+    ports:
+      - "18411:8080"

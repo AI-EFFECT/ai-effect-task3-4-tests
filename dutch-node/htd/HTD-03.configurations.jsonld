@@ -1,0 +1,628 @@
+{
+ "@context": {
+  "@version": 1.1,
+  "scm": "https://w3id.org/scm-o#",
+  "scmd": "https://w3id.org/scm-o/domains#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "id": "@id",
+  "type": "@type",
+  "graph": "@graph",
+  "name": "rdfs:label",
+  "identifier": "dcterms:identifier",
+  "description": "dcterms:description",
+  "format": "dcterms:format",
+  "value": "rdf:value",
+  "source": {
+   "@id": "dcterms:source",
+   "@type": "@id"
+  },
+  "configurationLevel": {
+   "@id": "scm:configurationLevel",
+   "@type": "@vocab"
+  },
+  "containerRole": {
+   "@id": "scm:containerRole",
+   "@type": "@vocab"
+  },
+  "containerConformsTo": {
+   "@id": "scm:conformsTo",
+   "@type": "@id"
+  },
+  "contains": {
+   "@id": "scm:contains",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "members": {
+   "@id": "scm:member",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "scmIdentifier": "scm:identifier",
+  "terminals": {
+   "@id": "scm:hasTerminal",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "domain": {
+   "@id": "scm:hasDomain",
+   "@type": "@id"
+  },
+  "parentDomain": {
+   "@id": "scm:parentDomain",
+   "@type": "@id"
+  },
+  "joins": {
+   "@id": "scm:joins",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "allocatedFrom": {
+   "@id": "scm:allocatedFrom",
+   "@type": "@id"
+  },
+  "realizedByAsset": "scm:realizedByAsset",
+  "realiser": {
+   "@id": "scm:realiser",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "realised": {
+   "@id": "scm:realised",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "realizationMode": {
+   "@id": "scm:realizationMode",
+   "@type": "@vocab"
+  },
+  "direction": {
+   "@id": "scm:hasDirection",
+   "@type": "@vocab"
+  },
+  "fillsRole": {
+   "@id": "scm:fillsRole",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "pinsInstance": {
+   "@id": "scm:pinsInstance",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "htd": "https://w3id.org/htd-o#",
+  "scType": {
+   "@id": "htd:hasSCType",
+   "@type": "@vocab"
+  },
+  "representations": {
+   "@id": "htd:hasRepresentation",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "representationFormat": {
+   "@id": "htd:representationFormat",
+   "@type": "@vocab"
+  },
+  "conformsToGSC": {
+   "@id": "htd:conformsToGSC",
+   "@type": "@id"
+  },
+  "containerSCType": {
+   "@id": "scm:hasSCType",
+   "@type": "@vocab"
+  },
+  "representsArtifact": {
+   "@id": "scm:representsHTDArtifact",
+   "@type": "@id"
+  },
+  "sutRole": {
+   "@id": "htd:sutRole",
+   "@type": "@vocab"
+  },
+  "t34nlhtd03": "urn:erigrid-htd:T34-NL-HTD03:"
+ },
+ "graph": [
+  {
+   "id": "t34nlhtd03:SuT",
+   "type": "htd:GenericSystemConfigurationArtifact",
+   "name": "T34-NL-HTD03 SuT sketch (TC-GSC)",
+   "scType": "htd:TC-GSC",
+   "representations": [
+    "t34nlhtd03:SuT-figure",
+    "t34nlhtd03:SuT-graph"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:SuT-figure",
+   "type": "htd:SCRepresentation",
+   "representationFormat": "htd:Diagram",
+   "format": "text/vnd.mermaid",
+   "value": "---\ntitle: \"TC-GSC: T34-NL-HTD03\"\n---\nflowchart LR\n  ss3([\"ss3: Workflow requester\"]) -- \"ICT: submit workflow / poll status (HTTP)\" --> ss2[\"ss2: Platform orchestrator\"]\n  ss2 -- \"ICT: control API execute / status / output\" --> ss1[[\"ss1: Dutch node services (OuI)\"]]\n  ss3 -- \"ICT: direct control API\" --> ss1\n  ss4([\"ss4: Grid specification and benchmark scenario\"]) -- \"data: grid specification and benchmark scenario\" --> ss1\n  ss5[\"ss5: Deployment host\"] -- \"compute: CPU, memory\" --> ss1\n  ss5 -- \"compute: CPU, memory\" --> ss2\n  ss6([\"ss6: Human participant\"]) -- \"human-machine: session links, results\" --> ss1"
+  },
+  {
+   "id": "t34nlhtd03:SuT-graph",
+   "type": [
+    "htd:SCRepresentation",
+    "scm:SystemConfigurationContainer"
+   ],
+   "representationFormat": "htd:RDF_OWL",
+   "representsArtifact": "t34nlhtd03:SuT",
+   "containerSCType": "htd:TC-GSC",
+   "configurationLevel": "scm:Generic",
+   "contains": [
+    "t34nlhtd03:SuT-region",
+    "t34nlhtd03:ss1",
+    "t34nlhtd03:ss2",
+    "t34nlhtd03:ss3",
+    "t34nlhtd03:ss4",
+    "t34nlhtd03:ss5",
+    "t34nlhtd03:ss6",
+    "t34nlhtd03:ss3.t1",
+    "t34nlhtd03:ss2.t1",
+    "t34nlhtd03:ss2.t2",
+    "t34nlhtd03:ss1.t1",
+    "t34nlhtd03:ss3.t2",
+    "t34nlhtd03:ss1.t2",
+    "t34nlhtd03:ss4.t1",
+    "t34nlhtd03:ss1.t3",
+    "t34nlhtd03:ss5.t1",
+    "t34nlhtd03:ss1.t4",
+    "t34nlhtd03:ss5.t2",
+    "t34nlhtd03:ss2.t3",
+    "t34nlhtd03:ss6.t1",
+    "t34nlhtd03:ss1.t5",
+    "t34nlhtd03:cp1",
+    "t34nlhtd03:cp2",
+    "t34nlhtd03:cp3",
+    "t34nlhtd03:cp4",
+    "t34nlhtd03:cp5",
+    "t34nlhtd03:cp6",
+    "t34nlhtd03:cp7",
+    "t34nlhtd03:Data",
+    "t34nlhtd03:Compute",
+    "t34nlhtd03:HumanMachine"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:SuT-region",
+   "type": "scm:Region",
+   "name": "System under Test",
+   "members": [
+    "t34nlhtd03:ss1",
+    "t34nlhtd03:ss2",
+    "t34nlhtd03:ss3",
+    "t34nlhtd03:ss4",
+    "t34nlhtd03:ss5",
+    "t34nlhtd03:ss6"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:ss1",
+   "type": "scm:Component",
+   "scmIdentifier": "ss1",
+   "name": "Dutch node services",
+   "terminals": [
+    "t34nlhtd03:ss1.t1",
+    "t34nlhtd03:ss1.t2",
+    "t34nlhtd03:ss1.t3",
+    "t34nlhtd03:ss1.t4",
+    "t34nlhtd03:ss1.t5"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:ss2",
+   "type": "scm:Component",
+   "scmIdentifier": "ss2",
+   "name": "Platform orchestrator",
+   "terminals": [
+    "t34nlhtd03:ss2.t1",
+    "t34nlhtd03:ss2.t2",
+    "t34nlhtd03:ss2.t3"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:ss3",
+   "type": "scm:Component",
+   "scmIdentifier": "ss3",
+   "name": "Workflow requester",
+   "terminals": [
+    "t34nlhtd03:ss3.t1",
+    "t34nlhtd03:ss3.t2"
+   ],
+   "sutRole": "htd:Actor"
+  },
+  {
+   "id": "t34nlhtd03:ss4",
+   "type": "scm:Component",
+   "scmIdentifier": "ss4",
+   "name": "Grid specification and benchmark scenario",
+   "terminals": [
+    "t34nlhtd03:ss4.t1"
+   ],
+   "sutRole": "htd:Environment"
+  },
+  {
+   "id": "t34nlhtd03:ss5",
+   "type": "scm:Component",
+   "scmIdentifier": "ss5",
+   "name": "Deployment host",
+   "terminals": [
+    "t34nlhtd03:ss5.t1",
+    "t34nlhtd03:ss5.t2"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:ss6",
+   "type": "scm:Component",
+   "scmIdentifier": "ss6",
+   "name": "Human participant",
+   "terminals": [
+    "t34nlhtd03:ss6.t1"
+   ],
+   "sutRole": "htd:Actor"
+  },
+  {
+   "id": "t34nlhtd03:ss3.t1",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34nlhtd03:ss2.t1",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34nlhtd03:ss2.t2",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34nlhtd03:ss1.t1",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34nlhtd03:ss3.t2",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34nlhtd03:ss1.t2",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34nlhtd03:ss4.t1",
+   "type": "scm:Terminal",
+   "domain": "t34nlhtd03:Data",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34nlhtd03:ss1.t3",
+   "type": "scm:Terminal",
+   "domain": "t34nlhtd03:Data",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34nlhtd03:ss5.t1",
+   "type": "scm:Terminal",
+   "domain": "t34nlhtd03:Compute",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34nlhtd03:ss1.t4",
+   "type": "scm:Terminal",
+   "domain": "t34nlhtd03:Compute",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34nlhtd03:ss5.t2",
+   "type": "scm:Terminal",
+   "domain": "t34nlhtd03:Compute",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34nlhtd03:ss2.t3",
+   "type": "scm:Terminal",
+   "domain": "t34nlhtd03:Compute",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34nlhtd03:ss6.t1",
+   "type": "scm:Terminal",
+   "domain": "t34nlhtd03:HumanMachine",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34nlhtd03:ss1.t5",
+   "type": "scm:Terminal",
+   "domain": "t34nlhtd03:HumanMachine",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34nlhtd03:cp1",
+   "type": "scm:ConnectionPoint",
+   "name": "ICT: submit workflow / poll status (HTTP)",
+   "joins": [
+    "t34nlhtd03:ss3.t1",
+    "t34nlhtd03:ss2.t1"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:cp2",
+   "type": "scm:ConnectionPoint",
+   "name": "ICT: control API execute / status / output",
+   "joins": [
+    "t34nlhtd03:ss2.t2",
+    "t34nlhtd03:ss1.t1"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:cp3",
+   "type": "scm:ConnectionPoint",
+   "name": "ICT: direct control API",
+   "joins": [
+    "t34nlhtd03:ss3.t2",
+    "t34nlhtd03:ss1.t2"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:cp4",
+   "type": "scm:ConnectionPoint",
+   "name": "data: grid specification and benchmark scenario",
+   "joins": [
+    "t34nlhtd03:ss4.t1",
+    "t34nlhtd03:ss1.t3"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:cp5",
+   "type": "scm:ConnectionPoint",
+   "name": "compute: CPU, memory",
+   "joins": [
+    "t34nlhtd03:ss5.t1",
+    "t34nlhtd03:ss1.t4"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:cp6",
+   "type": "scm:ConnectionPoint",
+   "name": "compute: CPU, memory",
+   "joins": [
+    "t34nlhtd03:ss5.t2",
+    "t34nlhtd03:ss2.t3"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:cp7",
+   "type": "scm:ConnectionPoint",
+   "name": "human-machine: session links, results",
+   "joins": [
+    "t34nlhtd03:ss6.t1",
+    "t34nlhtd03:ss1.t5"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:Data",
+   "type": "scm:Domain",
+   "name": "Data",
+   "parentDomain": "scmd:Communication"
+  },
+  {
+   "id": "t34nlhtd03:Compute",
+   "type": "scm:Domain",
+   "name": "Compute resources"
+  },
+  {
+   "id": "t34nlhtd03:HumanMachine",
+   "type": "scm:Domain",
+   "name": "Human-machine interaction"
+  },
+  {
+   "id": "t34nlhtd03:TS-SC",
+   "type": "htd:SpecificSystemConfigurationArtifact",
+   "name": "Specific test system (TS-SC)",
+   "scType": "htd:TS-SC",
+   "conformsToGSC": "t34nlhtd03:SuT",
+   "representations": [
+    "t34nlhtd03:TS-SC-figure",
+    "t34nlhtd03:TS-SC-graph"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:TS-SC-figure",
+   "type": "htd:SCRepresentation",
+   "representationFormat": "htd:Diagram",
+   "format": "text/plain",
+   "value": "TS-SC\nss1: synthetic-data, benchmark-runner, HAI stack (paulban/ai-effect-wp3 22fbb6e, unchanged; one job at a time)\nss3: scripted requester: numbered scripts 10-39 (_measure_dutch.py, hai/_hai_t34.py), direct, no orchestrator\nss4: 30-node grid spec (Dutch test_pipeline.py); l2rpn_case14_sandbox, 200 steps\nss5: Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB\nss6: human participant (simulated by posted results; HAI not run)"
+  },
+  {
+   "id": "t34nlhtd03:TS-SC-graph",
+   "type": [
+    "htd:SCRepresentation",
+    "scm:SystemConfigurationContainer"
+   ],
+   "representationFormat": "htd:RDF_OWL",
+   "representsArtifact": "t34nlhtd03:TS-SC",
+   "containerSCType": "htd:TS-SC",
+   "configurationLevel": "scm:Specific",
+   "containerConformsTo": "t34nlhtd03:SuT-graph",
+   "contains": [
+    "t34nlhtd03:TS-ss1",
+    "t34nlhtd03:TS-ss3",
+    "t34nlhtd03:TS-ss4",
+    "t34nlhtd03:TS-ss5",
+    "t34nlhtd03:TS-ss6"
+   ],
+   "source": "T3.4 test scripts and settings"
+  },
+  {
+   "id": "t34nlhtd03:TS-ss1",
+   "type": "scm:Component",
+   "scmIdentifier": "ss1",
+   "name": "synthetic-data, benchmark-runner, HAI stack (paulban/ai-effect-wp3 22fbb6e, unchanged; one job at a time)",
+   "fillsRole": "t34nlhtd03:ss1"
+  },
+  {
+   "id": "t34nlhtd03:TS-ss3",
+   "type": "scm:Component",
+   "scmIdentifier": "ss3",
+   "name": "scripted requester: numbered scripts 10-39 (_measure_dutch.py, hai/_hai_t34.py), direct, no orchestrator",
+   "fillsRole": "t34nlhtd03:ss3"
+  },
+  {
+   "id": "t34nlhtd03:TS-ss4",
+   "type": "scm:Component",
+   "scmIdentifier": "ss4",
+   "name": "30-node grid spec (Dutch test_pipeline.py); l2rpn_case14_sandbox, 200 steps",
+   "fillsRole": "t34nlhtd03:ss4"
+  },
+  {
+   "id": "t34nlhtd03:TS-ss5",
+   "type": "scm:Component",
+   "scmIdentifier": "ss5",
+   "name": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "fillsRole": "t34nlhtd03:ss5"
+  },
+  {
+   "id": "t34nlhtd03:TS-ss6",
+   "type": "scm:Component",
+   "scmIdentifier": "ss6",
+   "name": "human participant (simulated by posted results; HAI not run)",
+   "fillsRole": "t34nlhtd03:ss6"
+  },
+  {
+   "id": "t34nlhtd03:ESC",
+   "type": "htd:SpecificSystemConfigurationArtifact",
+   "name": "Experiment setup (E-SC)",
+   "scType": "htd:E-SC",
+   "representations": [
+    "t34nlhtd03:ESC-graph"
+   ]
+  },
+  {
+   "id": "t34nlhtd03:ESC-graph",
+   "type": [
+    "htd:SCRepresentation",
+    "scm:SystemConfigurationContainer"
+   ],
+   "representationFormat": "htd:RDF_OWL",
+   "representsArtifact": "t34nlhtd03:ESC",
+   "containerSCType": "htd:E-SC",
+   "configurationLevel": "scm:Specific",
+   "contains": [
+    "t34nlhtd03:ESC-ss1",
+    "t34nlhtd03:ESC-ss3",
+    "t34nlhtd03:ESC-ss4",
+    "t34nlhtd03:ESC-ss5",
+    "t34nlhtd03:ESC-ss6",
+    "t34nlhtd03:ESC-ri1",
+    "t34nlhtd03:ESC-ri2",
+    "t34nlhtd03:ESC-ri3",
+    "t34nlhtd03:ESC-ss1-r",
+    "t34nlhtd03:ESC-ss3-r",
+    "t34nlhtd03:ESC-ss4-r",
+    "t34nlhtd03:ESC-ss5-r",
+    "t34nlhtd03:ESC-ss6-r"
+   ],
+   "source": "T3.4 run logs and evidence folders"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss1",
+   "type": "scm:Component",
+   "name": "containers synthetic-data, benchmark-runner (HAI stack not started: image build fails)"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss3",
+   "type": "scm:Component",
+   "name": "numbered scripts 10-39 (_measure_dutch.py, hai/_hai_t34.py)"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss4",
+   "type": "scm:Component",
+   "name": "inline JSON payloads"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss5",
+   "type": "scm:Component",
+   "name": "Windows laptop, Docker Desktop on WSL2"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss6",
+   "type": "scm:Component",
+   "name": "posted stand-in results (not run)"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ri1",
+   "type": [
+    "scm:Component",
+    "scm:InterfacingComponent"
+   ],
+   "name": "docker stats sampler",
+   "description": "measures TM3, TM4"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ri2",
+   "type": [
+    "scm:Component",
+    "scm:InterfacingComponent"
+   ],
+   "name": "T3.4 port override (18411, 18412)",
+   "description": "interfacing"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ri3",
+   "type": [
+    "scm:Component",
+    "scm:InterfacingComponent"
+   ],
+   "name": "status poller (0.25 s)",
+   "description": "measures TM1"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss1-r",
+   "type": "scm:Realization",
+   "realiser": "t34nlhtd03:ESC-ss1",
+   "realised": "t34nlhtd03:TS-ss1",
+   "realizationMode": "scm:Physical"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss3-r",
+   "type": "scm:Realization",
+   "realiser": "t34nlhtd03:ESC-ss3",
+   "realised": "t34nlhtd03:TS-ss3",
+   "realizationMode": "scm:Emulated"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss4-r",
+   "type": "scm:Realization",
+   "realiser": "t34nlhtd03:ESC-ss4",
+   "realised": "t34nlhtd03:TS-ss4",
+   "realizationMode": "scm:Simulated"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss5-r",
+   "type": "scm:Realization",
+   "realiser": "t34nlhtd03:ESC-ss5",
+   "realised": "t34nlhtd03:TS-ss5",
+   "realizationMode": "scm:Emulated"
+  },
+  {
+   "id": "t34nlhtd03:ESC-ss6-r",
+   "type": "scm:Realization",
+   "realiser": "t34nlhtd03:ESC-ss6",
+   "realised": "t34nlhtd03:TS-ss6",
+   "realizationMode": "scm:Simulated"
+  }
+ ]
+}

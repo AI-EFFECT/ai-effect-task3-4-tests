@@ -1,0 +1,559 @@
+{
+ "@context": {
+  "@version": 1.1,
+  "scm": "https://w3id.org/scm-o#",
+  "scmd": "https://w3id.org/scm-o/domains#",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "id": "@id",
+  "type": "@type",
+  "graph": "@graph",
+  "name": "rdfs:label",
+  "identifier": "dcterms:identifier",
+  "description": "dcterms:description",
+  "format": "dcterms:format",
+  "value": "rdf:value",
+  "source": {
+   "@id": "dcterms:source",
+   "@type": "@id"
+  },
+  "configurationLevel": {
+   "@id": "scm:configurationLevel",
+   "@type": "@vocab"
+  },
+  "containerRole": {
+   "@id": "scm:containerRole",
+   "@type": "@vocab"
+  },
+  "containerConformsTo": {
+   "@id": "scm:conformsTo",
+   "@type": "@id"
+  },
+  "contains": {
+   "@id": "scm:contains",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "members": {
+   "@id": "scm:member",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "scmIdentifier": "scm:identifier",
+  "terminals": {
+   "@id": "scm:hasTerminal",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "domain": {
+   "@id": "scm:hasDomain",
+   "@type": "@id"
+  },
+  "parentDomain": {
+   "@id": "scm:parentDomain",
+   "@type": "@id"
+  },
+  "joins": {
+   "@id": "scm:joins",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "allocatedFrom": {
+   "@id": "scm:allocatedFrom",
+   "@type": "@id"
+  },
+  "realizedByAsset": "scm:realizedByAsset",
+  "realiser": {
+   "@id": "scm:realiser",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "realised": {
+   "@id": "scm:realised",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "realizationMode": {
+   "@id": "scm:realizationMode",
+   "@type": "@vocab"
+  },
+  "direction": {
+   "@id": "scm:hasDirection",
+   "@type": "@vocab"
+  },
+  "fillsRole": {
+   "@id": "scm:fillsRole",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "pinsInstance": {
+   "@id": "scm:pinsInstance",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "htd": "https://w3id.org/htd-o#",
+  "scType": {
+   "@id": "htd:hasSCType",
+   "@type": "@vocab"
+  },
+  "representations": {
+   "@id": "htd:hasRepresentation",
+   "@type": "@id",
+   "@container": "@set"
+  },
+  "representationFormat": {
+   "@id": "htd:representationFormat",
+   "@type": "@vocab"
+  },
+  "conformsToGSC": {
+   "@id": "htd:conformsToGSC",
+   "@type": "@id"
+  },
+  "containerSCType": {
+   "@id": "scm:hasSCType",
+   "@type": "@vocab"
+  },
+  "representsArtifact": {
+   "@id": "scm:representsHTDArtifact",
+   "@type": "@id"
+  },
+  "sutRole": {
+   "@id": "htd:sutRole",
+   "@type": "@vocab"
+  },
+  "t34dkhtd01": "urn:erigrid-htd:T34-DK-HTD01:"
+ },
+ "graph": [
+  {
+   "id": "t34dkhtd01:SuT",
+   "type": "htd:GenericSystemConfigurationArtifact",
+   "name": "T34-DK-HTD01 SuT sketch (TC-GSC)",
+   "scType": "htd:TC-GSC",
+   "representations": [
+    "t34dkhtd01:SuT-figure",
+    "t34dkhtd01:SuT-graph"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:SuT-figure",
+   "type": "htd:SCRepresentation",
+   "representationFormat": "htd:Diagram",
+   "format": "text/vnd.mermaid",
+   "value": "---\ntitle: \"TC-GSC: T34-DK-HTD01\"\n---\nflowchart LR\n  ss3([\"ss3: Workflow requester\"]) -- \"ICT: submit workflow / poll status (HTTP)\" --> ss2[\"ss2: Platform orchestrator\"]\n  ss2 -- \"ICT: control API execute / status / output\" --> ss1[[\"ss1: Danish topology design workflow (OuI)\"]]\n  ss4([\"ss4: Run configuration (supplies, loads, options)\"]) -- \"data: run configuration (supplies, loads, options)\" --> ss1\n  ss5[\"ss5: Deployment host\"] -- \"compute: CPU, memory\" --> ss1\n  ss5 -- \"compute: CPU, memory\" --> ss2"
+  },
+  {
+   "id": "t34dkhtd01:SuT-graph",
+   "type": [
+    "htd:SCRepresentation",
+    "scm:SystemConfigurationContainer"
+   ],
+   "representationFormat": "htd:RDF_OWL",
+   "representsArtifact": "t34dkhtd01:SuT",
+   "containerSCType": "htd:TC-GSC",
+   "configurationLevel": "scm:Generic",
+   "contains": [
+    "t34dkhtd01:SuT-region",
+    "t34dkhtd01:ss1",
+    "t34dkhtd01:ss2",
+    "t34dkhtd01:ss3",
+    "t34dkhtd01:ss4",
+    "t34dkhtd01:ss5",
+    "t34dkhtd01:ss3.t1",
+    "t34dkhtd01:ss2.t1",
+    "t34dkhtd01:ss2.t2",
+    "t34dkhtd01:ss1.t1",
+    "t34dkhtd01:ss4.t1",
+    "t34dkhtd01:ss1.t2",
+    "t34dkhtd01:ss5.t1",
+    "t34dkhtd01:ss1.t3",
+    "t34dkhtd01:ss5.t2",
+    "t34dkhtd01:ss2.t3",
+    "t34dkhtd01:cp1",
+    "t34dkhtd01:cp2",
+    "t34dkhtd01:cp4",
+    "t34dkhtd01:cp5",
+    "t34dkhtd01:cp6",
+    "t34dkhtd01:Data",
+    "t34dkhtd01:Compute"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:SuT-region",
+   "type": "scm:Region",
+   "name": "System under Test",
+   "members": [
+    "t34dkhtd01:ss1",
+    "t34dkhtd01:ss2",
+    "t34dkhtd01:ss3",
+    "t34dkhtd01:ss4",
+    "t34dkhtd01:ss5"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:ss1",
+   "type": "scm:Component",
+   "scmIdentifier": "ss1",
+   "name": "Danish topology design workflow",
+   "terminals": [
+    "t34dkhtd01:ss1.t1",
+    "t34dkhtd01:ss1.t2",
+    "t34dkhtd01:ss1.t3"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:ss2",
+   "type": "scm:Component",
+   "scmIdentifier": "ss2",
+   "name": "Platform orchestrator",
+   "terminals": [
+    "t34dkhtd01:ss2.t1",
+    "t34dkhtd01:ss2.t2",
+    "t34dkhtd01:ss2.t3"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:ss3",
+   "type": "scm:Component",
+   "scmIdentifier": "ss3",
+   "name": "Workflow requester",
+   "terminals": [
+    "t34dkhtd01:ss3.t1"
+   ],
+   "sutRole": "htd:Actor"
+  },
+  {
+   "id": "t34dkhtd01:ss4",
+   "type": "scm:Component",
+   "scmIdentifier": "ss4",
+   "name": "Run configuration (supplies, loads, options)",
+   "terminals": [
+    "t34dkhtd01:ss4.t1"
+   ],
+   "sutRole": "htd:Environment"
+  },
+  {
+   "id": "t34dkhtd01:ss5",
+   "type": "scm:Component",
+   "scmIdentifier": "ss5",
+   "name": "Deployment host",
+   "terminals": [
+    "t34dkhtd01:ss5.t1",
+    "t34dkhtd01:ss5.t2"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:ss3.t1",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34dkhtd01:ss2.t1",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34dkhtd01:ss2.t2",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34dkhtd01:ss1.t1",
+   "type": "scm:Terminal",
+   "domain": "scmd:Communication",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34dkhtd01:ss4.t1",
+   "type": "scm:Terminal",
+   "domain": "t34dkhtd01:Data",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34dkhtd01:ss1.t2",
+   "type": "scm:Terminal",
+   "domain": "t34dkhtd01:Data",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34dkhtd01:ss5.t1",
+   "type": "scm:Terminal",
+   "domain": "t34dkhtd01:Compute",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34dkhtd01:ss1.t3",
+   "type": "scm:Terminal",
+   "domain": "t34dkhtd01:Compute",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34dkhtd01:ss5.t2",
+   "type": "scm:Terminal",
+   "domain": "t34dkhtd01:Compute",
+   "direction": "scm:Outwards"
+  },
+  {
+   "id": "t34dkhtd01:ss2.t3",
+   "type": "scm:Terminal",
+   "domain": "t34dkhtd01:Compute",
+   "direction": "scm:Inwards"
+  },
+  {
+   "id": "t34dkhtd01:cp1",
+   "type": "scm:ConnectionPoint",
+   "name": "ICT: submit workflow / poll status (HTTP)",
+   "joins": [
+    "t34dkhtd01:ss3.t1",
+    "t34dkhtd01:ss2.t1"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:cp2",
+   "type": "scm:ConnectionPoint",
+   "name": "ICT: control API execute / status / output",
+   "joins": [
+    "t34dkhtd01:ss2.t2",
+    "t34dkhtd01:ss1.t1"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:cp4",
+   "type": "scm:ConnectionPoint",
+   "name": "data: run configuration (supplies, loads, options)",
+   "joins": [
+    "t34dkhtd01:ss4.t1",
+    "t34dkhtd01:ss1.t2"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:cp5",
+   "type": "scm:ConnectionPoint",
+   "name": "compute: CPU, memory",
+   "joins": [
+    "t34dkhtd01:ss5.t1",
+    "t34dkhtd01:ss1.t3"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:cp6",
+   "type": "scm:ConnectionPoint",
+   "name": "compute: CPU, memory",
+   "joins": [
+    "t34dkhtd01:ss5.t2",
+    "t34dkhtd01:ss2.t3"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:Data",
+   "type": "scm:Domain",
+   "name": "Data",
+   "parentDomain": "scmd:Communication"
+  },
+  {
+   "id": "t34dkhtd01:Compute",
+   "type": "scm:Domain",
+   "name": "Compute resources"
+  },
+  {
+   "id": "t34dkhtd01:TS-SC",
+   "type": "htd:SpecificSystemConfigurationArtifact",
+   "name": "Specific test system (TS-SC)",
+   "scType": "htd:TS-SC",
+   "conformsToGSC": "t34dkhtd01:SuT",
+   "representations": [
+    "t34dkhtd01:TS-SC-figure",
+    "t34dkhtd01:TS-SC-graph"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:TS-SC-figure",
+   "type": "htd:SCRepresentation",
+   "representationFormat": "htd:Diagram",
+   "format": "text/plain",
+   "value": "TS-SC\nss1: config assistant, topology generator, draw topology + Ollama (ai-effect-wp3 main b12cf2f, unchanged)\nss2: WP3 orchestrator: 3 workers, 5 s poll, unique task ids\nss3: scripted requester: numbered scripts 10-99 (_dk_t34.py)\nss4: run configuration: CHP 310-D supplying dumploads 716-D and 330-D (inline JSON)\nss5: Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB"
+  },
+  {
+   "id": "t34dkhtd01:TS-SC-graph",
+   "type": [
+    "htd:SCRepresentation",
+    "scm:SystemConfigurationContainer"
+   ],
+   "representationFormat": "htd:RDF_OWL",
+   "representsArtifact": "t34dkhtd01:TS-SC",
+   "containerSCType": "htd:TS-SC",
+   "configurationLevel": "scm:Specific",
+   "containerConformsTo": "t34dkhtd01:SuT-graph",
+   "contains": [
+    "t34dkhtd01:TS-ss1",
+    "t34dkhtd01:TS-ss2",
+    "t34dkhtd01:TS-ss3",
+    "t34dkhtd01:TS-ss4",
+    "t34dkhtd01:TS-ss5"
+   ],
+   "source": "T3.4 test scripts and settings"
+  },
+  {
+   "id": "t34dkhtd01:TS-ss1",
+   "type": "scm:Component",
+   "scmIdentifier": "ss1",
+   "name": "config assistant, topology generator, draw topology + Ollama (ai-effect-wp3 main b12cf2f, unchanged)",
+   "fillsRole": "t34dkhtd01:ss1"
+  },
+  {
+   "id": "t34dkhtd01:TS-ss2",
+   "type": "scm:Component",
+   "scmIdentifier": "ss2",
+   "name": "WP3 orchestrator: 3 workers, 5 s poll, unique task ids",
+   "fillsRole": "t34dkhtd01:ss2"
+  },
+  {
+   "id": "t34dkhtd01:TS-ss3",
+   "type": "scm:Component",
+   "scmIdentifier": "ss3",
+   "name": "scripted requester: numbered scripts 10-99 (_dk_t34.py)",
+   "fillsRole": "t34dkhtd01:ss3"
+  },
+  {
+   "id": "t34dkhtd01:TS-ss4",
+   "type": "scm:Component",
+   "scmIdentifier": "ss4",
+   "name": "run configuration: CHP 310-D supplying dumploads 716-D and 330-D (inline JSON)",
+   "fillsRole": "t34dkhtd01:ss4"
+  },
+  {
+   "id": "t34dkhtd01:TS-ss5",
+   "type": "scm:Component",
+   "scmIdentifier": "ss5",
+   "name": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "fillsRole": "t34dkhtd01:ss5"
+  },
+  {
+   "id": "t34dkhtd01:ESC",
+   "type": "htd:SpecificSystemConfigurationArtifact",
+   "name": "Experiment setup (E-SC)",
+   "scType": "htd:E-SC",
+   "representations": [
+    "t34dkhtd01:ESC-graph"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:ESC-graph",
+   "type": [
+    "htd:SCRepresentation",
+    "scm:SystemConfigurationContainer"
+   ],
+   "representationFormat": "htd:RDF_OWL",
+   "representsArtifact": "t34dkhtd01:ESC",
+   "containerSCType": "htd:E-SC",
+   "configurationLevel": "scm:Specific",
+   "contains": [
+    "t34dkhtd01:ESC-ss1",
+    "t34dkhtd01:ESC-ss2",
+    "t34dkhtd01:ESC-ss3",
+    "t34dkhtd01:ESC-ss4",
+    "t34dkhtd01:ESC-ss5",
+    "t34dkhtd01:ESC-ri1",
+    "t34dkhtd01:ESC-ri2",
+    "t34dkhtd01:ESC-ri3",
+    "t34dkhtd01:ESC-ss1-r",
+    "t34dkhtd01:ESC-ss2-r",
+    "t34dkhtd01:ESC-ss3-r",
+    "t34dkhtd01:ESC-ss4-r",
+    "t34dkhtd01:ESC-ss5-r"
+   ],
+   "source": "T3.4 run logs and evidence folders"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss1",
+   "type": "scm:Component",
+   "name": "containers dk-config-assistant, dk-topology-generator, dk-draw-topology, dk-ollama"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss2",
+   "type": "scm:Component",
+   "name": "orchestrator-api-1, orchestrator-worker-1..3, orchestrator-redis-1"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss3",
+   "type": "scm:Component",
+   "name": "numbered scripts 10-99 (_dk_t34.py)"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss4",
+   "type": "scm:Component",
+   "name": "inline JSON run configuration"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss5",
+   "type": "scm:Component",
+   "name": "Windows laptop, Docker Desktop on WSL2"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ri1",
+   "type": [
+    "scm:Component",
+    "scm:InterfacingComponent"
+   ],
+   "name": "docker stats sampler",
+   "description": "measures TM3, TM4 every 2 s"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ri2",
+   "type": [
+    "scm:Component",
+    "scm:InterfacingComponent"
+   ],
+   "name": "output checks (docker exec)",
+   "description": "measures TM6"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ri3",
+   "type": [
+    "scm:Component",
+    "scm:InterfacingComponent"
+   ],
+   "name": "health checker",
+   "description": "measures TM8 every 30 s"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss1-r",
+   "type": "scm:Realization",
+   "realiser": "t34dkhtd01:ESC-ss1",
+   "realised": "t34dkhtd01:TS-ss1",
+   "realizationMode": "scm:Physical"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss2-r",
+   "type": "scm:Realization",
+   "realiser": "t34dkhtd01:ESC-ss2",
+   "realised": "t34dkhtd01:TS-ss2",
+   "realizationMode": "scm:Physical"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss3-r",
+   "type": "scm:Realization",
+   "realiser": "t34dkhtd01:ESC-ss3",
+   "realised": "t34dkhtd01:TS-ss3",
+   "realizationMode": "scm:Emulated"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss4-r",
+   "type": "scm:Realization",
+   "realiser": "t34dkhtd01:ESC-ss4",
+   "realised": "t34dkhtd01:TS-ss4",
+   "realizationMode": "scm:Simulated"
+  },
+  {
+   "id": "t34dkhtd01:ESC-ss5-r",
+   "type": "scm:Realization",
+   "realiser": "t34dkhtd01:ESC-ss5",
+   "realised": "t34dkhtd01:TS-ss5",
+   "realizationMode": "scm:Emulated"
+  }
+ ]
+}

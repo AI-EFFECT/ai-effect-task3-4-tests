@@ -11,3 +11,6 @@ data/
 *.zip
 # German partner code (data-provision-service is private): keep local only
 setup/german/patched/service.py
+# Dutch synth/benchmark results are written next to the scripts
+dutch-node/*.csv
+dutch-node/*.tsv

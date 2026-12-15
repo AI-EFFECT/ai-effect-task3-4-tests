@@ -177,6 +177,40 @@ Called directly on each service's control API (no orchestrator).
    python 31_hai_baseline.py
    ```
 
+## 5. Portuguese node
+
+Uses the TEF delivery 613d884 from INESC TEC (six images, about 2.3 GB). FetchData is not tested: it needs INESC credentials.
+
+1. Unpack the delivery, check its checksums and load the images (once):
+   ```powershell
+   & "$t34\setup\portuguese\load_images.ps1" -Zip "<path to tef-delivery-613d884.zip>" -Dest C:\T34
+   ```
+   Every file must say `ok`.
+2. Start the six services (`pt-*`, ports 18311-18316 on 127.0.0.1) and the orchestrator:
+   ```powershell
+   $env:WP3_ORCHESTRATOR = "<orchestrator folder>"
+   & "$t34\setup\portuguese\start_services.ps1"
+   ```
+   Ports 18312-18316 must report healthy. 18311 (data provision) reports its sources as disabled without credentials; that is expected.
+3. Create the settings file and set `delivery_dir` to `C:/T34/tef-delivery-613d884`:
+   ```powershell
+   Copy-Item "$t34\setup\portuguese\t34-settings.example.json" "$t34\portugal-node\t34-settings.json"
+   notepad "$t34\portugal-node\t34-settings.json"
+   ```
+4. Run the tests in order:
+   ```powershell
+   cd "$t34\portugal-node"
+   python 00_preflight.py            # must end with RESULT: PASS
+   python 10_baseline.py
+   python 20_concurrency_x3.py
+   python 21_concurrency_x5.py
+   python 30_recovery.py
+   python 40_uptime.py
+   python 50_second_day_baseline.py  # on a later day than 10_baseline
+   python 99_report.py
+   ```
+5. Afterwards: `docker stop pt-data-provision pt-knowledge-store pt-model-training pt-synthetic-data pt-transforms pt-benchmark`.
+
 ## Files
 
 | File | What it does |
@@ -189,4 +223,7 @@ Called directly on each service's control API (no orchestrator).
 | `german/t34-settings.example.json` | Template for `german-node/t34-settings.json`. |
 | `danish/start_services.ps1` | Starts the orchestrator and the Danish services from `$env:DK_USE_CASE`, pulls the Ollama model. |
 | `dutch/start_services.ps1`, `dutch/ports-*.yml` | Start the Dutch synthesizer and benchmark from `$env:NL_USE_CASES` with the port override. |
+| `portuguese/load_images.ps1` | Unpacks the TEF delivery, checks it against VERSIONS.txt and loads the six images. |
+| `portuguese/start_services.ps1` | Starts the six `pt-*` services (credentials only from the session) and the orchestrator. |
+| `portuguese/t34-settings.example.json` | Template for `portugal-node/t34-settings.json`. |
 | `dutch/start_hai.ps1` | Builds the simulator and starts the HAI stack from `$env:NL_HAI_REPO`. |

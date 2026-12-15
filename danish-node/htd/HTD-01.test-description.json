@@ -1,0 +1,573 @@
+{
+ "id": "t34dkhtd01:description",
+ "conforms_to": "https://w3id.org/htd-o/schema/test-description/0.2",
+ "created": "2026-12-14",
+ "description": "Written retrospectively following the ERIGrid Holistic Test Description procedure, bottom-up from the T3.4 test setups and evidence; one HTD per question as in the T3.4 plan.",
+ "prefixes": {
+  "t34dkhtd01": "urn:erigrid-htd:T34-DK-HTD01:",
+  "scmd": "https://w3id.org/scm-o/domains#"
+ },
+ "test_cases": [
+  {
+   "id": "t34dkhtd01:TC",
+   "name": "Danish node T3.4 HTD-01: Delivery, reliability and scalability",
+   "identifier": "T34-DK-HTD01",
+   "author": [
+    "Viren Chavan"
+   ],
+   "project": "AI-EFFECT WP3, Task 3.4",
+   "version": "2.0",
+   "date": "2026-12-14",
+   "described_retrospectively": true,
+   "narrative": "The Danish node designs district-heating lab setups: it builds a run configuration (from JSON or free text via a local LLM), generates feasible heat-network topologies and draws them. Users run it through the WP3 orchestrator.",
+   "objects_under_investigation": [
+    "ss1: Danish topology design workflow"
+   ],
+   "objects_under_investigation_ref": [
+    "t34dkhtd01:ss1"
+   ],
+   "domains_under_investigation": [
+    "ICT (HTTP control APIs)",
+    "data",
+    "compute (CPU, memory)"
+   ],
+   "domains_under_investigation_ref": [
+    "scmd:Communication",
+    "t34dkhtd01:Data",
+    "t34dkhtd01:Compute"
+   ],
+   "system_under_test": "ss1: Danish topology design workflow, ss2: Platform orchestrator, ss3: Workflow requester, ss4: Run configuration (supplies, loads, options), ss5: Deployment host",
+   "system_under_test_ref": "t34dkhtd01:SuT-region",
+   "functions_under_investigation": [
+    "t34dkhtd01:FuI1",
+    "t34dkhtd01:FuI2"
+   ],
+   "functions_under_test": [
+    "t34dkhtd01:FuI1",
+    "t34dkhtd01:FuI2",
+    "t34dkhtd01:FuT3",
+    "t34dkhtd01:FuT4",
+    "t34dkhtd01:FuT5",
+    "t34dkhtd01:FuT6"
+   ],
+   "purposes": [
+    "t34dkhtd01:PoI1",
+    "t34dkhtd01:PoI2",
+    "t34dkhtd01:PoI3"
+   ],
+   "qualification_strategy": "t34dkhtd01:QS"
+  }
+ ],
+ "functions": [
+  {
+   "id": "t34dkhtd01:FuI1",
+   "name": "Execute workflow on request and return output references",
+   "identifier": "FuI1",
+   "specification": "WP3 control API: execute, status, output (ai-effect-wp3 onboarding guide).",
+   "realised_by": [
+    "ss1: Danish topology design workflow"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd01:ss1"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:FuI2",
+   "name": "Danish node service function",
+   "identifier": "FuI2",
+   "specification": "Build a run configuration, generate heat-network topologies, draw each as SVG.",
+   "realised_by": [
+    "ss1: Danish topology design workflow"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd01:ss1"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:FuT3",
+   "name": "Orchestrate workflows",
+   "identifier": "FuT3",
+   "realised_by": [
+    "ss2: Platform orchestrator"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd01:ss2"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:FuT4",
+   "name": "Submit work and poll for results",
+   "identifier": "FuT4",
+   "realised_by": [
+    "ss3: Workflow requester"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd01:ss3"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:FuT5",
+   "name": "Supply input data",
+   "identifier": "FuT5",
+   "realised_by": [
+    "ss4: Run configuration (supplies, loads, options)"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd01:ss4"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:FuT6",
+   "name": "Provide compute and memory",
+   "identifier": "FuT6",
+   "realised_by": [
+    "ss5: Deployment host"
+   ],
+   "realised_by_ref": [
+    "t34dkhtd01:ss5"
+   ]
+  }
+ ],
+ "purposes": [
+  {
+   "id": "t34dkhtd01:PoI1",
+   "name": "Characterize the delivery time, time per step and resource use (CPU, memory) of the Danish workflow.",
+   "identifier": "PoI1",
+   "status": "settled",
+   "kind": "characterization",
+   "concerns_function": [
+    "t34dkhtd01:FuI1",
+    "t34dkhtd01:FuI2",
+    "t34dkhtd01:FuT3"
+   ],
+   "concerns_object": [
+    "ss1: Danish topology design workflow"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:PoI2",
+   "name": "Verify that the Danish workflow completes reliably and each workflow gets only its own, correct outputs.",
+   "identifier": "PoI2",
+   "status": "settled",
+   "kind": "verification",
+   "concerns_function": [
+    "t34dkhtd01:FuI1",
+    "t34dkhtd01:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Danish topology design workflow"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:PoI3",
+   "name": "Characterize how the Danish workflow behaves under 3 and 5 concurrent requests compared with a single run.",
+   "identifier": "PoI3",
+   "status": "settled",
+   "kind": "characterization",
+   "concerns_function": [
+    "t34dkhtd01:FuI1",
+    "t34dkhtd01:FuT3",
+    "t34dkhtd01:FuT6"
+   ],
+   "concerns_object": [
+    "ss1: Danish topology design workflow"
+   ],
+   "depends_on": [
+    "t34dkhtd01:PoI2"
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "id": "t34dkhtd01:TCR1a",
+   "name": "Delivery time per workflow",
+   "identifier": "TCR1a",
+   "for_poi": "t34dkhtd01:PoI1",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  },
+  {
+   "id": "t34dkhtd01:TCR1b",
+   "name": "Time per step",
+   "identifier": "TCR1b",
+   "for_poi": "t34dkhtd01:PoI1",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  },
+  {
+   "id": "t34dkhtd01:TCR1c",
+   "name": "CPU and peak memory per workflow",
+   "identifier": "TCR1c",
+   "for_poi": "t34dkhtd01:PoI1",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  },
+  {
+   "id": "t34dkhtd01:TCR2a",
+   "name": "Share of workflows that complete",
+   "identifier": "TCR2a",
+   "for_poi": "t34dkhtd01:PoI2",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  },
+  {
+   "id": "t34dkhtd01:TCR2b",
+   "name": "Share of completed workflows whose outputs pass all integrity checks (each workflow gets only its own outputs)",
+   "identifier": "TCR2b",
+   "for_poi": "t34dkhtd01:PoI2",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  },
+  {
+   "id": "t34dkhtd01:TCR3a",
+   "name": "Time per workflow at 3 and 5 concurrent, compared with a single run",
+   "identifier": "TCR3a",
+   "for_poi": "t34dkhtd01:PoI3",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  },
+  {
+   "id": "t34dkhtd01:TCR3b",
+   "name": "Accepted, rejected and failed requests at 3 and 5 concurrent",
+   "identifier": "TCR3b",
+   "for_poi": "t34dkhtd01:PoI3",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  },
+  {
+   "id": "t34dkhtd01:TCR3c",
+   "name": "Peak memory at 3 and 5 concurrent",
+   "identifier": "TCR3c",
+   "for_poi": "t34dkhtd01:PoI3",
+   "judges_property_of": "ss1: Danish topology design workflow"
+  }
+ ],
+ "target_metrics": [
+  {
+   "id": "t34dkhtd01:TM1",
+   "name": "Workflow time (median, p95)",
+   "identifier": "TM1",
+   "for_criterion": [
+    "t34dkhtd01:TCR1a",
+    "t34dkhtd01:TCR3a"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "s"
+  },
+  {
+   "id": "t34dkhtd01:TM2",
+   "name": "Step time",
+   "identifier": "TM2",
+   "for_criterion": [
+    "t34dkhtd01:TCR1b"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "s"
+  },
+  {
+   "id": "t34dkhtd01:TM3",
+   "name": "CPU",
+   "identifier": "TM3",
+   "for_criterion": [
+    "t34dkhtd01:TCR1c"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "%"
+  },
+  {
+   "id": "t34dkhtd01:TM4",
+   "name": "Peak memory",
+   "identifier": "TM4",
+   "for_criterion": [
+    "t34dkhtd01:TCR1c",
+    "t34dkhtd01:TCR3c"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "MiB"
+  },
+  {
+   "id": "t34dkhtd01:TM5",
+   "name": "Success rate",
+   "identifier": "TM5",
+   "for_criterion": [
+    "t34dkhtd01:TCR2a"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "%"
+  },
+  {
+   "id": "t34dkhtd01:TM6",
+   "name": "Integrity pass rate",
+   "identifier": "TM6",
+   "for_criterion": [
+    "t34dkhtd01:TCR2b"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "%"
+  },
+  {
+   "id": "t34dkhtd01:TM7",
+   "name": "Rejection rate at capacity",
+   "identifier": "TM7",
+   "for_criterion": [
+    "t34dkhtd01:TCR3b"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "%"
+  },
+  {
+   "id": "t34dkhtd01:TM8",
+   "name": "Ratio of median time at 5 concurrent to a single run",
+   "identifier": "TM8",
+   "for_criterion": [
+    "t34dkhtd01:TCR3a"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "1"
+  }
+ ],
+ "variability_attributes": [
+  {
+   "id": "t34dkhtd01:VA1",
+   "name": "Concurrency level",
+   "identifier": "VA1",
+   "for_poi": [
+    "t34dkhtd01:PoI1",
+    "t34dkhtd01:PoI2",
+    "t34dkhtd01:PoI3"
+   ],
+   "controllability": "controllable",
+   "variability_range": "{1, 3, 5} concurrent requests",
+   "acts_on": [
+    "ss3: Workflow requester"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd01:ss3"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:VA2",
+   "name": "Workflow input",
+   "identifier": "VA2",
+   "for_poi": [
+    "t34dkhtd01:PoI1",
+    "t34dkhtd01:PoI2",
+    "t34dkhtd01:PoI3"
+   ],
+   "controllability": "controllable",
+   "variability_range": "one fixed input per node (see TS-SC)",
+   "acts_on": [
+    "ss4: Run configuration (supplies, loads, options)"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd01:ss4"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:VA3",
+   "name": "Host resources available to containers",
+   "identifier": "VA3",
+   "for_poi": [
+    "t34dkhtd01:PoI1",
+    "t34dkhtd01:PoI2",
+    "t34dkhtd01:PoI3"
+   ],
+   "controllability": "controllable",
+   "variability_range": "8 CPU / 20 GB",
+   "acts_on": [
+    "ss5: Deployment host"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd01:ss5"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:VA5",
+   "name": "Orchestrator configuration",
+   "identifier": "VA5",
+   "for_poi": [
+    "t34dkhtd01:PoI1",
+    "t34dkhtd01:PoI2",
+    "t34dkhtd01:PoI3"
+   ],
+   "controllability": "controllable",
+   "variability_range": "held fixed: 3 workers, 5 s status poll, 30 s first-reply timeout",
+   "acts_on": [
+    "ss2: Platform orchestrator"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd01:ss2"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:VA8",
+   "name": "Background load on the host",
+   "identifier": "VA8",
+   "for_poi": [
+    "t34dkhtd01:PoI1",
+    "t34dkhtd01:PoI2",
+    "t34dkhtd01:PoI3"
+   ],
+   "controllability": "uncontrollable",
+   "variability_range": "minimised by stopping other nodes' containers",
+   "acts_on": [
+    "ss5: Deployment host"
+   ],
+   "acts_on_ref": [
+    "t34dkhtd01:ss5"
+   ]
+  }
+ ],
+ "quality_attributes": [
+  {
+   "id": "t34dkhtd01:QA1",
+   "identifier": "QA1",
+   "for_metric": "t34dkhtd01:TM1",
+   "result_quality": "2 warm-ups then 10 timed runs (German: 1 + 5); median and p95; resources every 2 s"
+  },
+  {
+   "id": "t34dkhtd01:QA2",
+   "identifier": "QA2",
+   "for_metric": "t34dkhtd01:TM5",
+   "threshold": "100 % of workflows complete",
+   "threshold_provenance": "assumed"
+  },
+  {
+   "id": "t34dkhtd01:QA3",
+   "identifier": "QA3",
+   "for_metric": "t34dkhtd01:TM6",
+   "threshold": "100 % of completed workflows pass all integrity checks",
+   "threshold_provenance": "stated_in_source"
+  },
+  {
+   "id": "t34dkhtd01:QA4",
+   "identifier": "QA4",
+   "for_metric": "t34dkhtd01:TM7",
+   "result_quality": "3 rounds per concurrency level"
+  },
+  {
+   "id": "t34dkhtd01:QA5",
+   "identifier": "QA5",
+   "for_metric": "t34dkhtd01:TM8",
+   "threshold": "<= 2 at 5 concurrent (proposed in the T3.4 plan, not yet agreed)",
+   "threshold_provenance": "assumed"
+  }
+ ],
+ "qualification_strategies": [
+  {
+   "id": "t34dkhtd01:QS",
+   "identifier": "QS",
+   "version": "2.0",
+   "description": "HTD-01 answers one question: How fast and reliably does the Danish workflow deliver, what does it use, and how does it behave with 3 and 5 at once? TS01.01 Baseline: single runs qualifies TCR1a, TCR1b, TCR1c, TCR2a, TCR2b. TS01.02 Scale: 3 and 5 at once qualifies TCR3a, TCR3b, TCR3c. The workflow is run through the WP3 orchestrator. Each Experiment Specification runs one numbered script and leaves one evidence folder."
+  }
+ ],
+ "test_specifications": [
+  {
+   "id": "t34dkhtd01:TS01_01",
+   "name": "Baseline: single runs",
+   "identifier": "T34-DK-HTD01.TS01.01",
+   "status": "seed",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34dkhtd01:TC",
+   "test_object": [
+    "ss1: Danish topology design workflow"
+   ],
+   "test_object_ref": [
+    "t34dkhtd01:TS-ss1"
+   ],
+   "testing_approach": "automated software test: baseline: single runs, run through the WP3 orchestrator",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34dkhtd01:TS-SC-graph",
+   "test_design": "2 warm-ups + 10 timed runs, one at a time, JSON configuration",
+   "target_measures": [
+    "t34dkhtd01:TM1",
+    "t34dkhtd01:TM2",
+    "t34dkhtd01:TM3",
+    "t34dkhtd01:TM4",
+    "t34dkhtd01:TM5",
+    "t34dkhtd01:TM6"
+   ],
+   "qualifies": [
+    "t34dkhtd01:TCR1a",
+    "t34dkhtd01:TCR1b",
+    "t34dkhtd01:TCR1c",
+    "t34dkhtd01:TCR2a",
+    "t34dkhtd01:TCR2b"
+   ],
+   "precedes": [
+    "t34dkhtd01:TS01_02"
+   ]
+  },
+  {
+   "id": "t34dkhtd01:TS01_02",
+   "name": "Scale: 3 and 5 at once",
+   "identifier": "T34-DK-HTD01.TS01.02",
+   "status": "seed",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34dkhtd01:TC",
+   "test_object": [
+    "ss1: Danish topology design workflow"
+   ],
+   "test_object_ref": [
+    "t34dkhtd01:TS-ss1"
+   ],
+   "testing_approach": "automated software test: scale: 3 and 5 at once, run through the WP3 orchestrator",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34dkhtd01:TS-SC-graph",
+   "test_design": "3 and 5 workflows at once, 3 rounds each",
+   "target_measures": [
+    "t34dkhtd01:TM1",
+    "t34dkhtd01:TM4",
+    "t34dkhtd01:TM7",
+    "t34dkhtd01:TM8"
+   ],
+   "qualifies": [
+    "t34dkhtd01:TCR3a",
+    "t34dkhtd01:TCR3b",
+    "t34dkhtd01:TCR3c"
+   ]
+  }
+ ],
+ "experiment_specifications": [
+  {
+   "id": "t34dkhtd01:ES01_01a",
+   "identifier": "T34-DK-HTD01.ES01.01",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34dkhtd01:TS01_01",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34dkhtd01:ESC-graph",
+   "experiment_design": "script: 10_baseline.py",
+   "planned_data_storage": "evidence: evidence/20261214-115053-baseline",
+   "source": "10_baseline.py"
+  },
+  {
+   "id": "t34dkhtd01:ES01_02a",
+   "identifier": "T34-DK-HTD01.ES01.02a",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34dkhtd01:TS01_02",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34dkhtd01:ESC-graph",
+   "experiment_design": "script: 20_concurrency_x3.py",
+   "planned_data_storage": "evidence: evidence/20261214-115237-concurrency-x3",
+   "source": "20_concurrency_x3.py"
+  },
+  {
+   "id": "t34dkhtd01:ES01_02b",
+   "identifier": "T34-DK-HTD01.ES01.02b",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34dkhtd01:TS01_02",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34dkhtd01:ESC-graph",
+   "experiment_design": "script: 21_concurrency_x5.py",
+   "planned_data_storage": "evidence: evidence/20261214-115305-concurrency-x5",
+   "source": "21_concurrency_x5.py"
+  }
+ ]
+}
