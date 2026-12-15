@@ -1,6 +1,6 @@
 # Dutch node T3.4
 
-**Code tested:** paulban/ai-effect-wp3 commit 22fbb6e (synthesizer, benchmark, HAI), unchanged. No orchestrator: each service's control API is called directly.
+**Code tested:** paulban/ai-effect-wp3 commit 22fbb6e (synthesizer, benchmark, HAI), unchanged.
 
 Tests paulban/ai-effect-wp3 at 22fbb6e (unchanged), calling each service directly on its control API.
 

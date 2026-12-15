@@ -1,6 +1,6 @@
 # Danish node T3.4
 
-**Code tested:** ai-effect-wp3 main commit b12cf2f, `use-cases/denmark-node`, unchanged. Orchestrator: ai-effect-wp3 `week3/parameters` work (commit to be added once pushed).
+**Code tested:** ai-effect-wp3 main commit b12cf2f, `use-cases/denmark-node`, unchanged.
 
 Tests ai-effect-wp3 main b12cf2f (`use-cases/denmark-node`, unchanged) through the WP3 orchestrator.
 

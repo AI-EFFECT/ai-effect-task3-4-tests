@@ -1,6 +1,6 @@
 # German node T3.4
 
-**Code tested:** data-provision-service commit 3c32701, with the TEST-ONLY concurrent handler (`../setup/german/patched/`, DE-DEF-03). Orchestrator: ai-effect-wp3 `week3/parameters` work (commit to be added once pushed).
+**Code tested:** data-provision-service commit 3c32701, with the TEST-ONLY concurrent handler (`../setup/german/patched/`, DE-DEF-03).
 
 Setup is in `../setup/` (orchestrator, `german/setup_data.ps1`, `german/docker-compose.yml`, the TEST-ONLY patch). Copy `../setup/german/t34-settings.example.json` to `t34-settings.json` here.
 

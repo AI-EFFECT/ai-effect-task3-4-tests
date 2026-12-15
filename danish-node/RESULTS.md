@@ -1,6 +1,6 @@
 # Danish node: T3.4 results
 
-**Code tested:** ai-effect-wp3 main commit b12cf2f, `use-cases/denmark-node`, unchanged. Orchestrator: ai-effect-wp3 `week3/parameters` work (commit to be added once pushed).
+**Code tested:** ai-effect-wp3 main commit b12cf2f, `use-cases/denmark-node`, unchanged.
 
 Windows laptop (Docker Desktop on WSL2, 8 CPU / 20 GB). One HTD per question (as in the T3.4 plan). Each Experiment Specification runs one numbered script and leaves one evidence folder; evidence stays on the test host, not in git.
 

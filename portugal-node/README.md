@@ -1,6 +1,6 @@
 # Portuguese node T3.4
 
-**Code tested:** TEF delivery 613d884 from INESC TEC (images unchanged; source branch add_interoperability). Orchestrator: ai-effect-wp3 `week3/parameters` work (commit to be added once pushed).
+**Code tested:** TEF delivery 613d884 from INESC TEC (images unchanged; source branch add_interoperability).
 
 Tests the TEF full use case (delivery 613d884, images unchanged) through the WP3 orchestrator. FetchData is left out (no INESC credentials): a clearly synthetic load sample (32 days of 15-minute smart-meter readings) is fed to `to_model_training` through a PipelineConfig override. The orchestrator must send `node_name` (the services use it to pick their own config section); `00_preflight.py` checks this.
 

@@ -1,6 +1,6 @@
 # Portuguese node: T3.4 results
 
-**Code tested:** TEF delivery 613d884 from INESC TEC (images unchanged; source branch add_interoperability). Orchestrator: ai-effect-wp3 `week3/parameters` work (commit to be added once pushed).
+**Code tested:** TEF delivery 613d884 from INESC TEC (images unchanged; source branch add_interoperability).
 
 Windows laptop (Docker Desktop on WSL2, 8 CPU / 20 GB). TEF delivery 613d884, without FetchData (no credentials): a labelled synthetic load sample stands in for its output. One HTD per question (as in the T3.4 plan). Each Experiment Specification runs one numbered script and leaves one evidence folder; evidence stays on the test host, not in git.
 

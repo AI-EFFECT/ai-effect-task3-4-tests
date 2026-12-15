@@ -1,6 +1,6 @@
 # Dutch node: T3.4 results
 
-**Code tested:** paulban/ai-effect-wp3 commit 22fbb6e (synthesizer, benchmark, HAI), unchanged. No orchestrator: each service's control API is called directly.
+**Code tested:** paulban/ai-effect-wp3 commit 22fbb6e (synthesizer, benchmark, HAI), unchanged.
 
 Windows laptop (Docker Desktop on WSL2, 8 CPU / 20 GB). One HTD per question (as in the T3.4 plan). Each Experiment Specification runs one numbered script and leaves one evidence folder; evidence stays on the test host, not in git.
 

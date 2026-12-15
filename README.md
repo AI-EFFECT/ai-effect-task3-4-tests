@@ -37,7 +37,6 @@ Every node uses the same HTD questions, criteria, metrics and thresholds, so the
 
 | Part | Code and commit | Changes for T3.4 |
 |---|---|---|
-| WP3 orchestrator | ai-effect-wp3, `week3/parameters` work: per-step parameters, node_name, run-unique task ids (branch and commit to be added once pushed) | used for German, Danish and Portuguese |
 | German | data-provision-service 3c32701 | TEST-ONLY concurrent handler (`setup/german/patched/`, DE-DEF-03) |
 | Danish | ai-effect-wp3 main b12cf2f, `use-cases/denmark-node` | none |
 | Dutch | paulban/ai-effect-wp3 22fbb6e (synthesizer, benchmark, HAI) | none |
