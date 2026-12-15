@@ -35,13 +35,13 @@ Replace anything in `<angle brackets>` with your own value before running a line
 
 ## 1. Orchestrator (German, Danish, Portuguese)
 
-The tests use the ai-effect-wp3 orchestrator from the `week3/parameters` work (per-step parameters, node_name, unique task ids). The branch and commit will be named here once it is pushed.
+The tests use the ai-effect-wp3 orchestrator on branch `feat/orchestrator-updates`, commit `0e12608` (per-step parameters, node_name, run-unique task ids).
 
 1. Get the orchestrator code:
    ```powershell
    git clone https://github.com/AI-EFFECT/ai-effect-wp3.git C:\T34\ai-effect-wp3
    cd C:\T34\ai-effect-wp3
-   git checkout <orchestrator branch or commit>
+   git checkout 0e12608
    ```
 2. Tell the setup scripts where it is (set this in every new PowerShell window):
    ```powershell
@@ -188,7 +188,7 @@ Uses the TEF delivery 613d884 from INESC TEC (six images, about 2.3 GB). FetchDa
    Every file must say `ok`.
 2. Start the six services (`pt-*`, ports 18311-18316 on 127.0.0.1) and the orchestrator:
    ```powershell
-   $env:WP3_ORCHESTRATOR = "<orchestrator folder>"
+   $env:WP3_ORCHESTRATOR = "C:\T34\ai-effect-wp3\orchestrator"
    & "$t34\setup\portuguese\start_services.ps1"
    ```
    Ports 18312-18316 must report healthy. 18311 (data provision) reports its sources as disabled without credentials; that is expected.

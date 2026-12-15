@@ -19,6 +19,7 @@ Clone the repository, choose one node and follow its section in `setup/README.md
 Set-Location C:\T34
 git clone https://github.com/AI-EFFECT/ai-effect-task3-4-tests.git
 ```
+
 The German, Danish and Portuguese tests run through the WP3 orchestrator on `ai-effect-wp3` branch `feat/orchestrator-updates` (commit `0e12608`). `setup/README.md` section 1 shows how to get and start it.
 
 ## Nodes
