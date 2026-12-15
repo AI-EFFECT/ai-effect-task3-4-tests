@@ -29,9 +29,19 @@ Every node uses the same HTD questions, criteria, metrics and thresholds, so the
 | Node | Folder | Test route | Status |
 |---|---|---|---|
 | German | `german-node/` | through the WP3 orchestrator (TEST-ONLY concurrent build) | done, all KPIs measured; stability passes (0.7 %) |
-| Danish | `danish-node/` | through the WP3 orchestrator (ai-effect-wp3 main b12cf2f) | done |
-| Portuguese | `portugal-node/` | through the WP3 orchestrator, without FetchData (synthetic sample) | done; stability not measured |
-| Dutch | `dutch-node/` | direct to each service's control API | synthesizer done; benchmark and HAI blocked |
+| Danish | `danish-node/` | through the WP3 orchestrator (ai-effect-wp3 main b12cf2f) | done; stability passes (5.6 %) |
+| Portuguese | `portugal-node/` | through the WP3 orchestrator, without FetchData (synthetic sample) | done; stability passes (4.8 %) |
+| Dutch | `dutch-node/` | direct to each service's control API | synthesizer done (stability not met, NL-T34-02); benchmark and HAI blocked |
+
+## Code tested
+
+| Part | Code and commit | Changes for T3.4 |
+|---|---|---|
+| WP3 orchestrator | ai-effect-wp3, `week3/parameters` work: per-step parameters, node_name, run-unique task ids (branch and commit to be added once pushed) | used for German, Danish and Portuguese |
+| German | data-provision-service 3c32701 | TEST-ONLY concurrent handler (`setup/german/patched/`, DE-DEF-03) |
+| Danish | ai-effect-wp3 main b12cf2f, `use-cases/denmark-node` | none |
+| Dutch | paulban/ai-effect-wp3 22fbb6e (synthesizer, benchmark, HAI) | none |
+| Portuguese | TEF delivery 613d884 from INESC TEC (images; source branch add_interoperability) | none; FetchData not used |
 
 ## Shared T3.4 KPIs
 Delivery time and time per step; success rate; output integrity (100 %); CPU and memory; scalability (1, 3, 5 at once); availability (>= 99 %); recovery after restart; stability over days (within 20 %).

@@ -1,0 +1,327 @@
+{
+ "id": "t34pthtd02:description",
+ "conforms_to": "https://w3id.org/htd-o/schema/test-description/0.2",
+ "created": "2026-12-14",
+ "description": "Written retrospectively following the ERIGrid Holistic Test Description procedure, bottom-up from the T3.4 test setups and evidence; one HTD per question as in the T3.4 plan.",
+ "prefixes": {
+  "t34pthtd02": "urn:erigrid-htd:T34-PT-HTD02:",
+  "scmd": "https://w3id.org/scm-o/domains#"
+ },
+ "test_cases": [
+  {
+   "id": "t34pthtd02:TC",
+   "name": "Portuguese node T3.4 HTD-02: AI-specific step: model training",
+   "identifier": "T34-PT-HTD02",
+   "author": [
+    "Viren Chavan"
+   ],
+   "project": "AI-EFFECT WP3, Task 3.4",
+   "version": "2.0",
+   "date": "2026-12-14",
+   "described_retrospectively": true,
+   "narrative": "The Portuguese node's TEF pipeline trains a model on energy measurements, generates synthetic data, engineers features and benchmarks them. Users run it through the WP3 orchestrator.",
+   "objects_under_investigation": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "objects_under_investigation_ref": [
+    "t34pthtd02:ss1"
+   ],
+   "domains_under_investigation": [
+    "ICT (HTTP control APIs)",
+    "data",
+    "compute (CPU, memory)"
+   ],
+   "domains_under_investigation_ref": [
+    "scmd:Communication",
+    "t34pthtd02:Data",
+    "t34pthtd02:Compute"
+   ],
+   "system_under_test": "ss1: Portuguese TEF pipeline, ss2: Platform orchestrator, ss3: Workflow requester, ss4: Measurement data source, ss5: Deployment host",
+   "system_under_test_ref": "t34pthtd02:SuT-region",
+   "functions_under_investigation": [
+    "t34pthtd02:FuI1",
+    "t34pthtd02:FuI2"
+   ],
+   "functions_under_test": [
+    "t34pthtd02:FuI1",
+    "t34pthtd02:FuI2",
+    "t34pthtd02:FuT3",
+    "t34pthtd02:FuT4",
+    "t34pthtd02:FuT5",
+    "t34pthtd02:FuT6"
+   ],
+   "purposes": [
+    "t34pthtd02:PoI1",
+    "t34pthtd02:PoI2"
+   ],
+   "qualification_strategy": "t34pthtd02:QS"
+  }
+ ],
+ "functions": [
+  {
+   "id": "t34pthtd02:FuI1",
+   "name": "Execute workflow on request and return output references",
+   "identifier": "FuI1",
+   "specification": "WP3 control API: execute, status, output (ai-effect-wp3 onboarding guide).",
+   "realised_by": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "realised_by_ref": [
+    "t34pthtd02:ss1"
+   ]
+  },
+  {
+   "id": "t34pthtd02:FuI2",
+   "name": "Portuguese node service function",
+   "identifier": "FuI2",
+   "specification": "Train a model, generate synthetic data, engineer features, benchmark (FetchData excluded).",
+   "realised_by": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "realised_by_ref": [
+    "t34pthtd02:ss1"
+   ]
+  },
+  {
+   "id": "t34pthtd02:FuT3",
+   "name": "Orchestrate workflows",
+   "identifier": "FuT3",
+   "realised_by": [
+    "ss2: Platform orchestrator"
+   ],
+   "realised_by_ref": [
+    "t34pthtd02:ss2"
+   ]
+  },
+  {
+   "id": "t34pthtd02:FuT4",
+   "name": "Submit work and poll for results",
+   "identifier": "FuT4",
+   "realised_by": [
+    "ss3: Workflow requester"
+   ],
+   "realised_by_ref": [
+    "t34pthtd02:ss3"
+   ]
+  },
+  {
+   "id": "t34pthtd02:FuT5",
+   "name": "Supply input data",
+   "identifier": "FuT5",
+   "realised_by": [
+    "ss4: Measurement data source"
+   ],
+   "realised_by_ref": [
+    "t34pthtd02:ss4"
+   ]
+  },
+  {
+   "id": "t34pthtd02:FuT6",
+   "name": "Provide compute and memory",
+   "identifier": "FuT6",
+   "realised_by": [
+    "ss5: Deployment host"
+   ],
+   "realised_by_ref": [
+    "t34pthtd02:ss5"
+   ]
+  }
+ ],
+ "purposes": [
+  {
+   "id": "t34pthtd02:PoI1",
+   "name": "Characterize the model training time on the test sample.",
+   "identifier": "PoI1",
+   "status": "settled",
+   "kind": "characterization",
+   "concerns_function": [
+    "t34pthtd02:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Portuguese TEF pipeline"
+   ]
+  },
+  {
+   "id": "t34pthtd02:PoI2",
+   "name": "Characterize how training time grows with larger input data.",
+   "identifier": "PoI2",
+   "status": "settled",
+   "kind": "characterization",
+   "concerns_function": [
+    "t34pthtd02:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Portuguese TEF pipeline"
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "id": "t34pthtd02:TCRA1",
+   "name": "Training step time on the 32-day sample",
+   "identifier": "TCRA1",
+   "for_poi": "t34pthtd02:PoI1",
+   "judges_property_of": "ss1: Portuguese TEF pipeline"
+  },
+  {
+   "id": "t34pthtd02:TCRA2",
+   "name": "Training step time against input size",
+   "identifier": "TCRA2",
+   "for_poi": "t34pthtd02:PoI2",
+   "judges_property_of": "ss1: Portuguese TEF pipeline",
+   "status": "deferred",
+   "reason": "needs real or larger data (FetchData credentials)"
+  }
+ ],
+ "target_metrics": [
+  {
+   "id": "t34pthtd02:TM1",
+   "name": "Training step time",
+   "identifier": "TM1",
+   "for_criterion": [
+    "t34pthtd02:TCRA1",
+    "t34pthtd02:TCRA2"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "s"
+  }
+ ],
+ "variability_attributes": [
+  {
+   "id": "t34pthtd02:VA2",
+   "name": "Workflow input",
+   "identifier": "VA2",
+   "for_poi": [
+    "t34pthtd02:PoI1",
+    "t34pthtd02:PoI2"
+   ],
+   "controllability": "controllable",
+   "variability_range": "one fixed input per node (see TS-SC)",
+   "acts_on": [
+    "ss4: Measurement data source"
+   ],
+   "acts_on_ref": [
+    "t34pthtd02:ss4"
+   ]
+  },
+  {
+   "id": "t34pthtd02:VA8",
+   "name": "Background load on the host",
+   "identifier": "VA8",
+   "for_poi": [
+    "t34pthtd02:PoI1",
+    "t34pthtd02:PoI2"
+   ],
+   "controllability": "uncontrollable",
+   "variability_range": "minimised by stopping other nodes' containers",
+   "acts_on": [
+    "ss5: Deployment host"
+   ],
+   "acts_on_ref": [
+    "t34pthtd02:ss5"
+   ]
+  }
+ ],
+ "quality_attributes": [
+  {
+   "id": "t34pthtd02:QA1",
+   "identifier": "QA1",
+   "for_metric": "t34pthtd02:TM1",
+   "result_quality": "taken from the 01.01 and 01.02 step times; larger data: 3 sizes, 3 runs each"
+  }
+ ],
+ "qualification_strategies": [
+  {
+   "id": "t34pthtd02:QS",
+   "identifier": "QS",
+   "version": "2.0",
+   "description": "HTD-02 answers one question: How long does model training take, and how does it grow with more data? TS02.01 Training time on the test sample qualifies TCRA1. TS02.02 Training time with larger data would qualify TCRA2 but is deferred (needs real or larger data (FetchData credentials)). The workflow is run through the WP3 orchestrator. Each Experiment Specification runs one numbered script and leaves one evidence folder."
+  }
+ ],
+ "test_specifications": [
+  {
+   "id": "t34pthtd02:TS02_01",
+   "name": "Training time on the test sample",
+   "identifier": "T34-PT-HTD02.TS02.01",
+   "status": "seed",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34pthtd02:TC",
+   "test_object": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "test_object_ref": [
+    "t34pthtd02:TS-ss1"
+   ],
+   "testing_approach": "automated software test: training time on the test sample, run through the WP3 orchestrator",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34pthtd02:TS-SC-graph",
+   "test_design": "model_training step time from the 01.01 baseline and 01.02 concurrency runs",
+   "target_measures": [
+    "t34pthtd02:TM1"
+   ],
+   "qualifies": [
+    "t34pthtd02:TCRA1"
+   ]
+  },
+  {
+   "id": "t34pthtd02:TS02_02",
+   "name": "Training time with larger data",
+   "identifier": "T34-PT-HTD02.TS02.02",
+   "status": "deferred",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34pthtd02:TC",
+   "test_object": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "test_object_ref": [
+    "t34pthtd02:TS-ss1"
+   ],
+   "testing_approach": "automated software test: training time with larger data, run through the WP3 orchestrator",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34pthtd02:TS-SC-graph",
+   "test_design": "repeat with larger inputs",
+   "target_measures": [
+    "t34pthtd02:TM1"
+   ],
+   "reason": "needs real or larger data (FetchData credentials)",
+   "qualifies": [
+    "t34pthtd02:TCRA2"
+   ]
+  }
+ ],
+ "experiment_specifications": [
+  {
+   "id": "t34pthtd02:ES02_01a",
+   "identifier": "T34-PT-HTD02.ES02.01",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34pthtd02:TS02_01",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34pthtd02:ESC-graph",
+   "experiment_design": "script: 10_baseline.py",
+   "planned_data_storage": "evidence: evidence/20261214-211424-baseline",
+   "source": "10_baseline.py"
+  },
+  {
+   "id": "t34pthtd02:ES02_02a",
+   "identifier": "T34-PT-HTD02.ES02.02",
+   "status": "deferred",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34pthtd02:TS02_02",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34pthtd02:ESC-graph",
+   "experiment_design": "script: not written yet",
+   "planned_data_storage": "evidence: -",
+   "source": "not written yet",
+   "reason": "needs real or larger data (FetchData credentials)"
+  }
+ ]
+}

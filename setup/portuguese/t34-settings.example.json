@@ -1,0 +1,42 @@
+{
+  "_comment": "Copy to portugal-node/t34-settings.json. delivery_dir = the unpacked tef-delivery-613d884 folder (holds export/).",
+  "delivery_dir": "C:/T34/tef-delivery-613d884",
+  "orchestrator_url": "http://127.0.0.1:18000",
+  "orchestrator_api_container": "orchestrator-api-1",
+  "evidence_dir": "evidence",
+  "services": {
+    "pt-data-provision": {
+      "host_port": 18311,
+      "internal": "pt-data-provision:600"
+    },
+    "pt-knowledge-store": {
+      "host_port": 18312,
+      "internal": "pt-knowledge-store:8000"
+    },
+    "pt-model-training": {
+      "host_port": 18313,
+      "internal": "pt-model-training:601"
+    },
+    "pt-synthetic-data": {
+      "host_port": 18314,
+      "internal": "pt-synthetic-data:600"
+    },
+    "pt-transforms": {
+      "host_port": 18315,
+      "internal": "pt-transforms:8000"
+    },
+    "pt-benchmark": {
+      "host_port": 18316,
+      "internal": "pt-benchmark:8962"
+    }
+  },
+  "delivered_hosts": {
+    "use-case-transforms": "pt-transforms",
+    "energy-data-api": "pt-data-provision",
+    "synthetic-model-training": "pt-model-training",
+    "synthetic-data-generation": "pt-synthetic-data",
+    "knowledge-store": "pt-knowledge-store",
+    "benchmark-run": "pt-benchmark"
+  },
+  "source": "load"
+}

@@ -1,0 +1,378 @@
+{
+ "id": "t34pthtd03:description",
+ "conforms_to": "https://w3id.org/htd-o/schema/test-description/0.2",
+ "created": "2026-12-14",
+ "description": "Written retrospectively following the ERIGrid Holistic Test Description procedure, bottom-up from the T3.4 test setups and evidence; one HTD per question as in the T3.4 plan.",
+ "prefixes": {
+  "t34pthtd03": "urn:erigrid-htd:T34-PT-HTD03:",
+  "scmd": "https://w3id.org/scm-o/domains#"
+ },
+ "test_cases": [
+  {
+   "id": "t34pthtd03:TC",
+   "name": "Portuguese node T3.4 HTD-03: Availability and recovery",
+   "identifier": "T34-PT-HTD03",
+   "author": [
+    "Viren Chavan"
+   ],
+   "project": "AI-EFFECT WP3, Task 3.4",
+   "version": "2.0",
+   "date": "2026-12-14",
+   "described_retrospectively": true,
+   "narrative": "The Portuguese node's TEF pipeline trains a model on energy measurements, generates synthetic data, engineers features and benchmarks them. Users run it through the WP3 orchestrator.",
+   "objects_under_investigation": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "objects_under_investigation_ref": [
+    "t34pthtd03:ss1"
+   ],
+   "domains_under_investigation": [
+    "ICT (HTTP control APIs)",
+    "data",
+    "compute (CPU, memory)"
+   ],
+   "domains_under_investigation_ref": [
+    "scmd:Communication",
+    "t34pthtd03:Data",
+    "t34pthtd03:Compute"
+   ],
+   "system_under_test": "ss1: Portuguese TEF pipeline, ss2: Platform orchestrator, ss3: Workflow requester, ss4: Measurement data source, ss5: Deployment host",
+   "system_under_test_ref": "t34pthtd03:SuT-region",
+   "functions_under_investigation": [
+    "t34pthtd03:FuI1",
+    "t34pthtd03:FuI2"
+   ],
+   "functions_under_test": [
+    "t34pthtd03:FuI1",
+    "t34pthtd03:FuI2",
+    "t34pthtd03:FuT3",
+    "t34pthtd03:FuT4",
+    "t34pthtd03:FuT5",
+    "t34pthtd03:FuT6"
+   ],
+   "purposes": [
+    "t34pthtd03:PoI1",
+    "t34pthtd03:PoI2"
+   ],
+   "qualification_strategy": "t34pthtd03:QS"
+  }
+ ],
+ "functions": [
+  {
+   "id": "t34pthtd03:FuI1",
+   "name": "Execute workflow on request and return output references",
+   "identifier": "FuI1",
+   "specification": "WP3 control API: execute, status, output (ai-effect-wp3 onboarding guide).",
+   "realised_by": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "realised_by_ref": [
+    "t34pthtd03:ss1"
+   ]
+  },
+  {
+   "id": "t34pthtd03:FuI2",
+   "name": "Portuguese node service function",
+   "identifier": "FuI2",
+   "specification": "Train a model, generate synthetic data, engineer features, benchmark (FetchData excluded).",
+   "realised_by": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "realised_by_ref": [
+    "t34pthtd03:ss1"
+   ]
+  },
+  {
+   "id": "t34pthtd03:FuT3",
+   "name": "Orchestrate workflows",
+   "identifier": "FuT3",
+   "realised_by": [
+    "ss2: Platform orchestrator"
+   ],
+   "realised_by_ref": [
+    "t34pthtd03:ss2"
+   ]
+  },
+  {
+   "id": "t34pthtd03:FuT4",
+   "name": "Submit work and poll for results",
+   "identifier": "FuT4",
+   "realised_by": [
+    "ss3: Workflow requester"
+   ],
+   "realised_by_ref": [
+    "t34pthtd03:ss3"
+   ]
+  },
+  {
+   "id": "t34pthtd03:FuT5",
+   "name": "Supply input data",
+   "identifier": "FuT5",
+   "realised_by": [
+    "ss4: Measurement data source"
+   ],
+   "realised_by_ref": [
+    "t34pthtd03:ss4"
+   ]
+  },
+  {
+   "id": "t34pthtd03:FuT6",
+   "name": "Provide compute and memory",
+   "identifier": "FuT6",
+   "realised_by": [
+    "ss5: Deployment host"
+   ],
+   "realised_by_ref": [
+    "t34pthtd03:ss5"
+   ]
+  }
+ ],
+ "purposes": [
+  {
+   "id": "t34pthtd03:PoI1",
+   "name": "Verify that the Portuguese workflow stays available over a monitoring window.",
+   "identifier": "PoI1",
+   "status": "settled",
+   "kind": "verification",
+   "concerns_function": [
+    "t34pthtd03:FuI1"
+   ],
+   "concerns_object": [
+    "ss1: Portuguese TEF pipeline"
+   ]
+  },
+  {
+   "id": "t34pthtd03:PoI2",
+   "name": "Verify that the Portuguese workflow recovers after a restart and the first workflow after it completes.",
+   "identifier": "PoI2",
+   "status": "settled",
+   "kind": "verification",
+   "concerns_function": [
+    "t34pthtd03:FuI1",
+    "t34pthtd03:FuI2"
+   ],
+   "concerns_object": [
+    "ss1: Portuguese TEF pipeline"
+   ]
+  }
+ ],
+ "criteria": [
+  {
+   "id": "t34pthtd03:TCR4a",
+   "name": "Availability over a monitoring window",
+   "identifier": "TCR4a",
+   "for_poi": "t34pthtd03:PoI1",
+   "judges_property_of": "ss1: Portuguese TEF pipeline"
+  },
+  {
+   "id": "t34pthtd03:TCR4b",
+   "name": "Time to healthy after a restart",
+   "identifier": "TCR4b",
+   "for_poi": "t34pthtd03:PoI2",
+   "judges_property_of": "ss1: Portuguese TEF pipeline"
+  },
+  {
+   "id": "t34pthtd03:TCR4c",
+   "name": "First workflow after a restart completes, and its time",
+   "identifier": "TCR4c",
+   "for_poi": "t34pthtd03:PoI2",
+   "judges_property_of": "ss1: Portuguese TEF pipeline"
+  }
+ ],
+ "target_metrics": [
+  {
+   "id": "t34pthtd03:TM1",
+   "name": "Availability",
+   "identifier": "TM1",
+   "for_criterion": [
+    "t34pthtd03:TCR4a"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "%"
+  },
+  {
+   "id": "t34pthtd03:TM2",
+   "name": "Time to healthy",
+   "identifier": "TM2",
+   "for_criterion": [
+    "t34pthtd03:TCR4b"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "s"
+  },
+  {
+   "id": "t34pthtd03:TM3",
+   "name": "Cold-run time",
+   "identifier": "TM3",
+   "for_criterion": [
+    "t34pthtd03:TCR4c"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "s"
+  },
+  {
+   "id": "t34pthtd03:TM4",
+   "name": "First-run success",
+   "identifier": "TM4",
+   "for_criterion": [
+    "t34pthtd03:TCR4c"
+   ],
+   "measurement_type": "quantitative",
+   "unit": "%"
+  }
+ ],
+ "variability_attributes": [
+  {
+   "id": "t34pthtd03:VA6",
+   "name": "Restart of node services",
+   "identifier": "VA6",
+   "for_poi": [
+    "t34pthtd03:PoI1",
+    "t34pthtd03:PoI2"
+   ],
+   "controllability": "controllable",
+   "variability_range": "one restart event",
+   "acts_on": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "acts_on_ref": [
+    "t34pthtd03:ss1"
+   ]
+  },
+  {
+   "id": "t34pthtd03:VA8",
+   "name": "Background load on the host",
+   "identifier": "VA8",
+   "for_poi": [
+    "t34pthtd03:PoI1",
+    "t34pthtd03:PoI2"
+   ],
+   "controllability": "uncontrollable",
+   "variability_range": "minimised by stopping other nodes' containers",
+   "acts_on": [
+    "ss5: Deployment host"
+   ],
+   "acts_on_ref": [
+    "t34pthtd03:ss5"
+   ]
+  }
+ ],
+ "quality_attributes": [
+  {
+   "id": "t34pthtd03:QA1",
+   "identifier": "QA1",
+   "for_metric": "t34pthtd03:TM1",
+   "threshold": ">= 99 %",
+   "threshold_provenance": "stated_in_source"
+  },
+  {
+   "id": "t34pthtd03:QA2",
+   "identifier": "QA2",
+   "for_metric": "t34pthtd03:TM2",
+   "threshold": "healthy within 60 s of the restart",
+   "threshold_provenance": "assumed"
+  },
+  {
+   "id": "t34pthtd03:QA3",
+   "identifier": "QA3",
+   "for_metric": "t34pthtd03:TM4",
+   "threshold": "first workflow after the restart completes",
+   "threshold_provenance": "assumed"
+  }
+ ],
+ "qualification_strategies": [
+  {
+   "id": "t34pthtd03:QS",
+   "identifier": "QS",
+   "version": "2.0",
+   "description": "HTD-03 answers one question: Does the Portuguese workflow stay available, and does it come back after a restart? TS03.01 Uptime qualifies TCR4a. TS03.02 Recovery after restart qualifies TCR4b, TCR4c. The workflow is run through the WP3 orchestrator. Each Experiment Specification runs one numbered script and leaves one evidence folder."
+  }
+ ],
+ "test_specifications": [
+  {
+   "id": "t34pthtd03:TS03_01",
+   "name": "Uptime",
+   "identifier": "T34-PT-HTD03.TS03.01",
+   "status": "seed",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34pthtd03:TC",
+   "test_object": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "test_object_ref": [
+    "t34pthtd03:TS-ss1"
+   ],
+   "testing_approach": "automated software test: uptime, run through the WP3 orchestrator",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34pthtd03:TS-SC-graph",
+   "test_design": "health of the 5 services used and the orchestrator every 30 s for 30 min",
+   "target_measures": [
+    "t34pthtd03:TM1"
+   ],
+   "qualifies": [
+    "t34pthtd03:TCR4a"
+   ]
+  },
+  {
+   "id": "t34pthtd03:TS03_02",
+   "name": "Recovery after restart",
+   "identifier": "T34-PT-HTD03.TS03.02",
+   "status": "seed",
+   "version": "0.1",
+   "described_retrospectively": true,
+   "test_case": "t34pthtd03:TC",
+   "test_object": [
+    "ss1: Portuguese TEF pipeline"
+   ],
+   "test_object_ref": [
+    "t34pthtd03:TS-ss1"
+   ],
+   "testing_approach": "automated software test: recovery after restart, run through the WP3 orchestrator",
+   "test_system": "TS-SC",
+   "test_system_ref": "t34pthtd03:TS-SC-graph",
+   "test_design": "restart the 5 services, time to healthy, then a cold and a warm run",
+   "target_measures": [
+    "t34pthtd03:TM2",
+    "t34pthtd03:TM3",
+    "t34pthtd03:TM4"
+   ],
+   "qualifies": [
+    "t34pthtd03:TCR4b",
+    "t34pthtd03:TCR4c"
+   ]
+  }
+ ],
+ "experiment_specifications": [
+  {
+   "id": "t34pthtd03:ES03_01a",
+   "identifier": "T34-PT-HTD03.ES03.01",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34pthtd03:TS03_01",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34pthtd03:ESC-graph",
+   "experiment_design": "script: 40_uptime.py",
+   "planned_data_storage": "evidence: evidence/20261214-212204-uptime",
+   "source": "40_uptime.py"
+  },
+  {
+   "id": "t34pthtd03:ES03_02a",
+   "identifier": "T34-PT-HTD03.ES03.02",
+   "status": "settled",
+   "version": "2.0",
+   "described_retrospectively": true,
+   "test_specification": "t34pthtd03:TS03_02",
+   "research_infrastructure": "Windows laptop, Docker Desktop on WSL2, 8 CPU / 20 GB",
+   "realisation": "simulation",
+   "setup": "E-SC",
+   "setup_ref": "t34pthtd03:ESC-graph",
+   "experiment_design": "script: 30_recovery.py",
+   "planned_data_storage": "evidence: evidence/20261214-212103-recovery",
+   "source": "30_recovery.py"
+  }
+ ]
+}

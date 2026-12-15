@@ -1,5 +1,7 @@
 # Dutch node T3.4
 
+**Code tested:** paulban/ai-effect-wp3 commit 22fbb6e (synthesizer, benchmark, HAI), unchanged. No orchestrator: each service's control API is called directly.
+
 Tests paulban/ai-effect-wp3 at 22fbb6e (unchanged), calling each service directly on its control API.
 
 1. Set `$env:NL_USE_CASES = "<fork checkout>\use-cases"` and run `../setup/dutch/start_services.ps1` (T3.4-only port override 18411, 18412).

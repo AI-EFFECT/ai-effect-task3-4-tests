@@ -1,5 +1,7 @@
 # German node: T3.4 results
 
+**Code tested:** data-provision-service commit 3c32701, with the TEST-ONLY concurrent handler (`../setup/german/patched/`, DE-DEF-03). Orchestrator: ai-effect-wp3 `week3/parameters` work (commit to be added once pushed).
+
 Windows laptop (Docker Desktop on WSL2, 8 CPU / 20 GB). One HTD per question (as in the T3.4 plan). Each Experiment Specification runs one numbered script and leaves one evidence folder; evidence stays on the test host, not in git.
 
 **Build tested:** TEST-ONLY concurrent build. The delivered sequential handler fails every run through the orchestrator (DE-DEF-03), so we replaced the handler ourselves for testing (`setup/german/patched/`).
